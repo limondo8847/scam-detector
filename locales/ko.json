@@ -1,0 +1,79 @@
+{
+  "language_name": "한국어",
+  "actions": {
+    "delete": "삭제만",
+    "timeout": "타임아웃 ({minutes}분)",
+    "kick": "추방",
+    "ban": "차단 (BAN)"
+  },
+  "detection": {
+    "warn_prefix": "{mention} 사기 의심 이미지가 감지되었습니다 (신뢰도: {confidence}%).",
+    "action_delete": "메시지를 자동으로 삭제했습니다.",
+    "action_timeout": "{minutes}분 동안 타임아웃되었습니다.",
+    "action_kick": "서버에서 추방되었습니다.",
+    "action_ban": "서버에서 차단되었습니다."
+  },
+  "log": {
+    "title": "사기 이미지 감지됨",
+    "sender": "작성자",
+    "channel": "채널",
+    "confidence": "신뢰도",
+    "action": "조치",
+    "message_id": "메시지 ID"
+  },
+  "review": {
+    "auto_title": "🤖 자동 감지 — 학습 데이터 검토 요청",
+    "manual_title": "사기 의심 이미지 검토 요청",
+    "sender": "작성자",
+    "reporter": "신고자",
+    "original_poster": "원작성자",
+    "image_count": "이미지 수 ({count}장)",
+    "confidence": "신뢰도",
+    "temp_storage": "임시 보관 위치",
+    "message_id": "메시지 ID",
+    "btn_approve": "승인 (학습용으로 보관)",
+    "btn_reject": "거부 (폐기)",
+    "msg_approved": "**승인됨** — `{dest}` 에 학습 데이터로 보관되었습니다.",
+    "msg_rejected": "**거부됨** — 이미지를 폐기했습니다.",
+    "response_approved": "승인되었습니다.",
+    "response_rejected": "거부되었습니다.",
+    "not_found": "이미 처리되었거나 폴더를 찾을 수 없습니다."
+  },
+  "settings": {
+    "admin_only": "이 명령어는 관리자만 실행할 수 있습니다.",
+    "action_set": "감지 시 조치를 **{action}**(으)로 설정했습니다.",
+    "log_channel_set": "로그 채널을 {channel}(으)로 설정했습니다.",
+    "log_channel_disabled": "로그 채널을 비활성화했습니다.",
+    "language_set": "언어가 **{language}**(으)로 설정되었습니다.",
+    "current_title": "⚙️ 현재 설정",
+    "field_action": "감지 시 조치",
+    "field_log_channel": "로그 채널",
+    "field_language": "언어",
+    "not_set": "미설정",
+    "lang_auto": "자동 ({locale})"
+  },
+  "admin": {
+    "owner_only": "이 명령어는 봇 소유자만 사용할 수 있습니다.",
+    "retrain_in_progress": "현재 재학습 중입니다. 잠시만 기다려주세요.",
+    "retrain_started": "모델 재학습을 시작합니다...",
+    "retrain_queued": "다른 재학습 작업이 실행 중입니다. 완료 후 시작됩니다.",
+    "retrain_starting_channel": "모델 재학습을 시작했습니다. 잠시 기다려주세요 (다른 기능은 계속 작동합니다)...",
+    "retrain_completed": "모델 재학습이 완료되었습니다! 최신 이미지 패턴이 반영되었습니다.",
+    "retrain_error": "모델 재학습 중 오류가 발생했습니다: {error}",
+    "status_title": "봇 상태",
+    "model": "학습 모델",
+    "retrain_status": "재학습 상태",
+    "status_running": "실행 중",
+    "status_idle": "대기 중",
+    "pending_reviews": "검토 대기 건수",
+    "reload_success": "모델 가중치를 다시 로드했습니다.",
+    "reload_failed": "모델 가중치 로드에 실패했습니다: {error}"
+  },
+  "report": {
+    "admin_only": "이 명령어는 관리자만 실행할 수 있습니다.",
+    "no_images": "이 메시지에는 이미지가 첨부되어 있지 않습니다.",
+    "no_review_channel": "REVIEW_CHANNEL_ID 가 설정되어 있지 않습니다. .env 파일을 확인해주세요.",
+    "success": "{count}장의 이미지를 임시 보관하고 검토 채널로 검토 요청을 보냈습니다.",
+    "error": "사기 신고 처리 중 오류가 발생했습니다: {error}"
+  }
+}

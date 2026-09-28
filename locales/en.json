@@ -1,0 +1,79 @@
+{
+  "language_name": "English",
+  "actions": {
+    "delete": "Delete only",
+    "timeout": "Timeout ({minutes} min)",
+    "kick": "Kick",
+    "ban": "Ban"
+  },
+  "detection": {
+    "warn_prefix": "{mention} Detected a suspected scam image (Confidence: {confidence}%).",
+    "action_delete": "Automatically deleted the message.",
+    "action_timeout": "Timed out for {minutes} minutes.",
+    "action_kick": "Kicked from the server.",
+    "action_ban": "Banned from the server."
+  },
+  "log": {
+    "title": "Scam Image Detected",
+    "sender": "Sender",
+    "channel": "Channel",
+    "confidence": "Confidence",
+    "action": "Action Taken",
+    "message_id": "Message ID"
+  },
+  "review": {
+    "auto_title": "🤖 Auto Detection — Training Material Review Request",
+    "manual_title": "Scam Image Review Request",
+    "sender": "Sender",
+    "reporter": "Reporter",
+    "original_poster": "Original Poster",
+    "image_count": "Images ({count})",
+    "confidence": "Confidence",
+    "temp_storage": "Temp Storage",
+    "message_id": "Message ID",
+    "btn_approve": "Approve (Save for Training)",
+    "btn_reject": "Reject (Discard)",
+    "msg_approved": "**Approved** — Saved to `{dest}` as training material.",
+    "msg_rejected": "**Rejected** — Discarded images.",
+    "response_approved": "Approved.",
+    "response_rejected": "Rejected.",
+    "not_found": "Already processed or folder not found."
+  },
+  "settings": {
+    "admin_only": "This command can only be run by administrators.",
+    "action_set": "Detection action set to **{action}**.",
+    "log_channel_set": "Log channel set to {channel}.",
+    "log_channel_disabled": "Log channel has been disabled.",
+    "language_set": "Language has been set to **{language}**.",
+    "current_title": "⚙️ Current Settings",
+    "field_action": "Detection Action",
+    "field_log_channel": "Log Channel",
+    "field_language": "Language",
+    "not_set": "Not configured",
+    "lang_auto": "Auto ({locale})"
+  },
+  "admin": {
+    "owner_only": "This command can only be used by the Bot Owner.",
+    "retrain_in_progress": "Retraining is already in progress. Please wait.",
+    "retrain_started": "Starting model retraining...",
+    "retrain_queued": "Another retraining task is running. It will start once completed.",
+    "retrain_starting_channel": "Starting model retraining. Please wait (other bot features continue to work)...",
+    "retrain_completed": "Model retraining complete! Updated with latest image patterns.",
+    "retrain_error": "An error occurred during model retraining: {error}",
+    "status_title": "Bot Status",
+    "model": "Model",
+    "retrain_status": "Retrain Status",
+    "status_running": "Running",
+    "status_idle": "Idle",
+    "pending_reviews": "Pending Reviews",
+    "reload_success": "Model weights reloaded successfully.",
+    "reload_failed": "Failed to reload model weights: {error}"
+  },
+  "report": {
+    "admin_only": "This command can only be run by administrators.",
+    "no_images": "No images are attached to this message.",
+    "no_review_channel": "REVIEW_CHANNEL_ID is not configured. Please check .env.",
+    "success": "Temporarily stored {count} image(s) and sent a review request to the review channel.",
+    "error": "An error occurred while reporting scam: {error}"
+  }
+}

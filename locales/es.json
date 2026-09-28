@@ -1,0 +1,79 @@
+{
+  "language_name": "Español",
+  "actions": {
+    "delete": "Solo eliminar",
+    "timeout": "Aislamiento ({minutes} min)",
+    "kick": "Expulsar",
+    "ban": "Bloquear (Ban)"
+  },
+  "detection": {
+    "warn_prefix": "{mention} Se detectó una posible imagen de estafa (Confianza: {confidence}%).",
+    "action_delete": "El mensaje fue eliminado automáticamente.",
+    "action_timeout": "Se aplicó aislamiento temporal por {minutes} minutos.",
+    "action_kick": "Ha sido expulsado del servidor.",
+    "action_ban": "Ha sido bloqueado del servidor."
+  },
+  "log": {
+    "title": "Imagen de estafa detectada",
+    "sender": "Remitente",
+    "channel": "Canal",
+    "confidence": "Confianza",
+    "action": "Medida tomada",
+    "message_id": "ID del mensaje"
+  },
+  "review": {
+    "auto_title": "🤖 Detección automática — Solicitud de revisión de material de entrenamiento",
+    "manual_title": "Solicitud de revisión de imagen sospechosa",
+    "sender": "Remitente",
+    "reporter": "Reportado por",
+    "original_poster": "Autor original",
+    "image_count": "Imágenes ({count})",
+    "confidence": "Confianza",
+    "temp_storage": "Almacenamiento temporal",
+    "message_id": "ID del mensaje",
+    "btn_approve": "Aprobar (Guardar para entrenamiento)",
+    "btn_reject": "Rechazar (Descartar)",
+    "msg_approved": "**Aprobado** — Guardado en `{dest}` como material de entrenamiento.",
+    "msg_rejected": "**Rechazado** — Imágenes descartadas.",
+    "response_approved": "Aprobado.",
+    "response_rejected": "Rechazado.",
+    "not_found": "Ya ha sido procesado o no se encuentra la carpeta."
+  },
+  "settings": {
+    "admin_only": "Este comando solo puede ser ejecutado por administradores.",
+    "action_set": "Medida de detección configurada a **{action}**.",
+    "log_channel_set": "Canal de registros configurado en {channel}.",
+    "log_channel_disabled": "Canal de registros deshabilitado.",
+    "language_set": "El idioma se ha configurado en **{language}**.",
+    "current_title": "⚙️ Configuración actual",
+    "field_action": "Medida de detección",
+    "field_log_channel": "Canal de registros",
+    "field_language": "Idioma",
+    "not_set": "No configurado",
+    "lang_auto": "Automático ({locale})"
+  },
+  "admin": {
+    "owner_only": "Este comando solo puede ser utilizado por el propietario del bot.",
+    "retrain_in_progress": "El reentrenamiento ya está en progreso. Por favor espera.",
+    "retrain_started": "Iniciando reentrenamiento del modelo...",
+    "retrain_queued": "Otra tarea de reentrenamiento está en ejecución. Comenzará en breve.",
+    "retrain_starting_channel": "Iniciando el reentrenamiento del modelo. Por favor espere (otras funciones del bot continúan disponibles)...",
+    "retrain_completed": "¡Reentrenamiento del modelo completado! Modelo actualizado con los últimos patrones.",
+    "retrain_error": "Ocurrió un error durante el reentrenamiento del modelo: {error}",
+    "status_title": "Estado del bot",
+    "model": "Modelo",
+    "retrain_status": "Estado de reentrenamiento",
+    "status_running": "En ejecución",
+    "status_idle": "En espera",
+    "pending_reviews": "Revisiones pendientes",
+    "reload_success": "Pesos del modelo recargados exitosamente.",
+    "reload_failed": "Error al recargar los pesos del modelo: {error}"
+  },
+  "report": {
+    "admin_only": "Este comando solo puede ser ejecutado por administradores.",
+    "no_images": "Este mensaje no contiene imágenes adjuntas.",
+    "no_review_channel": "REVIEW_CHANNEL_ID no está configurado. Por favor verifique .env.",
+    "success": "Se guardaron temporalmente {count} imagen(es) y se envió la solicitud de revisión.",
+    "error": "Ocurrió un error al reportar la estafa: {error}"
+  }
+}

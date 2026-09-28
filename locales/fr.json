@@ -1,0 +1,79 @@
+{
+  "language_name": "Français",
+  "actions": {
+    "delete": "Supprimer uniquement",
+    "timeout": "Exclusion temporaire ({minutes} min)",
+    "kick": "Expulser",
+    "ban": "Bannir"
+  },
+  "detection": {
+    "warn_prefix": "{mention} Image frauduleuse suspectée détectée (Confiance: {confidence}%).",
+    "action_delete": "Message supprimé automatiquement.",
+    "action_timeout": "Exclu temporairement pour {minutes} minutes.",
+    "action_kick": "Expulsé du serveur.",
+    "action_ban": "Banni du serveur."
+  },
+  "log": {
+    "title": "Image frauduleuse détectée",
+    "sender": "Auteur",
+    "channel": "Salon",
+    "confidence": "Confiance",
+    "action": "Action prise",
+    "message_id": "ID du message"
+  },
+  "review": {
+    "auto_title": "🤖 Détection auto — Demande de révision de matériel d'entraînement",
+    "manual_title": "Demande de révision d'image suspecte",
+    "sender": "Auteur",
+    "reporter": "Signalé par",
+    "original_poster": "Auteur original",
+    "image_count": "Images ({count})",
+    "confidence": "Confiance",
+    "temp_storage": "Stockage temporaire",
+    "message_id": "ID du message",
+    "btn_approve": "Approuver (Conserver pour l'entraînement)",
+    "btn_reject": "Rejeter (Supprimer)",
+    "msg_approved": "**Approuvé** — Enregistré dans `{dest}` comme matériel d'entraînement.",
+    "msg_rejected": "**Rejeté** — Images supprimées.",
+    "response_approved": "Approuvé.",
+    "response_rejected": "Rejeté.",
+    "not_found": "Déjà traité ou dossier introuvable."
+  },
+  "settings": {
+    "admin_only": "Cette commande ne peut être exécutée que par des administrateurs.",
+    "action_set": "Action de détection définie sur **{action}**.",
+    "log_channel_set": "Salon des logs défini sur {channel}.",
+    "log_channel_disabled": "Salon des logs désactivé.",
+    "language_set": "La langue a été définie sur **{language}**.",
+    "current_title": "⚙️ Paramètres actuels",
+    "field_action": "Action de détection",
+    "field_log_channel": "Salon des logs",
+    "field_language": "Langue",
+    "not_set": "Non configuré",
+    "lang_auto": "Automatique ({locale})"
+  },
+  "admin": {
+    "owner_only": "Cette commande est réservée au propriétaire du bot.",
+    "retrain_in_progress": "Un réentraînement est déjà en cours. Veuillez patienter.",
+    "retrain_started": "Démarrage du réentraînement du modèle...",
+    "retrain_queued": "Une autre tâche est en cours. Elle démarrera dès qu'elle sera terminée.",
+    "retrain_starting_channel": "Démarrage du réentraînement du modèle. Veuillez patienter (les autres fonctions restent actives)...",
+    "retrain_completed": "Réentraînement terminé ! Le modèle a été mis à jour avec les derniers motifs d'images.",
+    "retrain_error": "Une erreur est survenue lors du réentraînement: {error}",
+    "status_title": "État du bot",
+    "model": "Modèle d'entraînement",
+    "retrain_status": "État du réentraînement",
+    "status_running": "En cours",
+    "status_idle": "Inactif",
+    "pending_reviews": "En attente de révision",
+    "reload_success": "Poids du modèle rechargés avec succès.",
+    "reload_failed": "Échec du rechargement des poids du modèle: {error}"
+  },
+  "report": {
+    "admin_only": "Cette commande ne peut être exécutée que par des administrateurs.",
+    "no_images": "Aucune image n'est jointe à ce message.",
+    "no_review_channel": "REVIEW_CHANNEL_ID n'est pas configuré. Veuillez vérifier le fichier .env.",
+    "success": "{count} image(s) enregistrée(s) temporairement et demande de révision envoyée.",
+    "error": "Une erreur est survenue lors du signalement: {error}"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "language_name": "繁體中文",
+  "actions": {
+    "delete": "僅刪除",
+    "timeout": "禁言（{minutes}分鐘）",
+    "kick": "踢出",
+    "ban": "封鎖（Ban）"
+  },
+  "detection": {
+    "warn_prefix": "{mention} 偵測到疑似詐騙圖片（信心度: {confidence}%）。",
+    "action_delete": "已自動刪除該訊息。",
+    "action_timeout": "已被禁言 {minutes} 分鐘。",
+    "action_kick": "已被踢出伺服器。",
+    "action_ban": "已被封鎖。"
+  },
+  "log": {
+    "title": "偵測到詐騙圖片",
+    "sender": "發送者",
+    "channel": "頻道",
+    "confidence": "信心度",
+    "action": "處置措施",
+    "message_id": "訊息 ID"
+  },
+  "review": {
+    "auto_title": "🤖 自動偵測 — 訓練素材審核請求",
+    "manual_title": "詐騙圖片審核請求",
+    "sender": "發送者",
+    "reporter": "檢舉者",
+    "original_poster": "原發文者",
+    "image_count": "圖片數量（{count}張）",
+    "confidence": "信心度",
+    "temp_storage": "暫存路徑",
+    "message_id": "訊息 ID",
+    "btn_approve": "通過（保存為訓練素材）",
+    "btn_reject": "拒絕（丟棄）",
+    "msg_approved": "**已通過** — 已保存至 `{dest}` 作為訓練素材。",
+    "msg_rejected": "**已拒絕** — 已丟棄圖片。",
+    "response_approved": "已通過。",
+    "response_rejected": "已拒絕。",
+    "not_found": "已處理完畢或找不到該資料夾。"
+  },
+  "settings": {
+    "admin_only": "此指令僅限管理員執行。",
+    "action_set": "偵測處置措施已設定為 **{action}**。",
+    "log_channel_set": "記錄頻道已設定為 {channel}。",
+    "log_channel_disabled": "已停用記錄頻道。",
+    "language_set": "語言已設定為 **{language}**。",
+    "current_title": "⚙️ 目前設定",
+    "field_action": "偵測處置措施",
+    "field_log_channel": "記錄頻道",
+    "field_language": "語言",
+    "not_set": "未設定",
+    "lang_auto": "自動 ({locale})"
+  },
+  "admin": {
+    "owner_only": "此指令僅限機器人擁有者使用。",
+    "retrain_in_progress": "目前正在重新訓練中，請稍候。",
+    "retrain_started": "正在開始重新訓練模型...",
+    "retrain_queued": "已有其他重新訓練任務正在執行，完成後將依序開始。",
+    "retrain_starting_channel": "已開始重新訓練模型，請稍候（其他機器人功能仍可正常運作）...",
+    "retrain_completed": "模型重新訓練完成！已更新最新圖片模式並更新偵測模型。",
+    "retrain_error": "模型重新訓練時發生錯誤: {error}",
+    "status_title": "機器人狀態",
+    "model": "訓練模型",
+    "retrain_status": "重新訓練狀態",
+    "status_running": "執行中",
+    "status_idle": "閒置",
+    "pending_reviews": "待審核數量",
+    "reload_success": "模型權重重新載入成功。",
+    "reload_failed": "模型權重重新載入失敗: {error}"
+  },
+  "report": {
+    "admin_only": "此指令僅限管理員執行。",
+    "no_images": "此訊息未附加任何圖片。",
+    "no_review_channel": "未設定 REVIEW_CHANNEL_ID，請檢查 .env 檔案。",
+    "success": "已暫存 {count} 張圖片，並向審核頻道發送了審核請求。",
+    "error": "檢舉詐騙處理過程中發生錯誤: {error}"
+  }
+}

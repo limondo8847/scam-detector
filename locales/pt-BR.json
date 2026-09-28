@@ -1,0 +1,79 @@
+{
+  "language_name": "Português",
+  "actions": {
+    "delete": "Apenas excluir",
+    "timeout": "Castigo ({minutes} min)",
+    "kick": "Expulsar",
+    "ban": "Banir"
+  },
+  "detection": {
+    "warn_prefix": "{mention} Imagem suspeita de golpe detectada (Confiança: {confidence}%).",
+    "action_delete": "Mensagem excluída automaticamente.",
+    "action_timeout": "Colocado em castigo por {minutes} minutos.",
+    "action_kick": "Expulso do servidor.",
+    "action_ban": "Banido do servidor."
+  },
+  "log": {
+    "title": "Imagem de golpe detectada",
+    "sender": "Autor",
+    "channel": "Canal",
+    "confidence": "Confiança",
+    "action": "Ação tomada",
+    "message_id": "ID da mensagem"
+  },
+  "review": {
+    "auto_title": "🤖 Detecção automática — Solicitação de revisão de material de treino",
+    "manual_title": "Solicitação de revisão de imagem de golpe",
+    "sender": "Autor",
+    "reporter": "Denunciado por",
+    "original_poster": "Autor original",
+    "image_count": "Imagens ({count})",
+    "confidence": "Confiança",
+    "temp_storage": "Armazenamento temporário",
+    "message_id": "ID da mensagem",
+    "btn_approve": "Aprovar (Salvar para treino)",
+    "btn_reject": "Rejeitar (Descartar)",
+    "msg_approved": "**Aprovado** — Salvo em `{dest}` como material de treino.",
+    "msg_rejected": "**Rejeitado** — Imagens descartadas.",
+    "response_approved": "Aprovado.",
+    "response_rejected": "Rejeitado.",
+    "not_found": "Já processado ou pasta não encontrada."
+  },
+  "settings": {
+    "admin_only": "Este comando só pode ser executado por administradores.",
+    "action_set": "Ação de detecção definida para **{action}**.",
+    "log_channel_set": "Canal de logs definido para {channel}.",
+    "log_channel_disabled": "Canal de logs desativado.",
+    "language_set": "O idioma foi definido para **{language}**.",
+    "current_title": "⚙️ Configurações atuais",
+    "field_action": "Ação de detecção",
+    "field_log_channel": "Canal de logs",
+    "field_language": "Idioma",
+    "not_set": "Não configurado",
+    "lang_auto": "Automático ({locale})"
+  },
+  "admin": {
+    "owner_only": "Este comando só pode ser usado pelo dono do bot.",
+    "retrain_in_progress": "O retreinamento já está em andamento. Aguarde.",
+    "retrain_started": "Iniciando retreinamento do modelo...",
+    "retrain_queued": "Outra tarefa de retreinamento está em execução. Ela iniciará assim que concluir.",
+    "retrain_starting_channel": "Iniciando retreinamento do modelo. Por favor, aguarde...",
+    "retrain_completed": "Retreinamento concluído! Modelo atualizado com os padrões mais recentes.",
+    "retrain_error": "Ocorreu um erro durante o retreinamento: {error}",
+    "status_title": "Status do Bot",
+    "model": "Modelo",
+    "retrain_status": "Status do retreinamento",
+    "status_running": "Em execução",
+    "status_idle": "Inativo",
+    "pending_reviews": "Revisões pendentes",
+    "reload_success": "Pesos do modelo recarregados com sucesso.",
+    "reload_failed": "Falha ao recarregar pesos do modelo: {error}"
+  },
+  "report": {
+    "admin_only": "Este comando só pode ser executado por administradores.",
+    "no_images": "Não há imagens anexadas a esta mensagem.",
+    "no_review_channel": "REVIEW_CHANNEL_ID não está configurado. Verifique o arquivo .env.",
+    "success": "{count} imagem(ns) salva(s) temporariamente e solicitação de revisão enviada.",
+    "error": "Ocorreu um erro ao denunciar o golpe: {error}"
+  }
+}

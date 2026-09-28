@@ -1,0 +1,79 @@
+{
+  "language_name": "简体中文",
+  "actions": {
+    "delete": "仅删除",
+    "timeout": "禁言（{minutes}分钟）",
+    "kick": "踢出",
+    "ban": "封禁（Ban）"
+  },
+  "detection": {
+    "warn_prefix": "{mention} 检测到疑似诈骗图片（置信度: {confidence}%）。",
+    "action_delete": "已自动删除该消息。",
+    "action_timeout": "已被禁言 {minutes} 分钟。",
+    "action_kick": "已被踢出服务器。",
+    "action_ban": "已被封禁。"
+  },
+  "log": {
+    "title": "检测到诈骗图片",
+    "sender": "发送者",
+    "channel": "频道",
+    "confidence": "置信度",
+    "action": "处置措施",
+    "message_id": "消息 ID"
+  },
+  "review": {
+    "auto_title": "🤖 自动检测 — 训练素材审核请求",
+    "manual_title": "诈骗图片审核请求",
+    "sender": "发送者",
+    "reporter": "举报者",
+    "original_poster": "原发帖人",
+    "image_count": "图片数量（{count}张）",
+    "confidence": "置信度",
+    "temp_storage": "临时保存路径",
+    "message_id": "消息 ID",
+    "btn_approve": "通过（保存为训练素材）",
+    "btn_reject": "拒绝（丢弃）",
+    "msg_approved": "**已通过** — 已保存至 `{dest}` 作为训练素材。",
+    "msg_rejected": "**已拒绝** — 已丢弃图片。",
+    "response_approved": "已通过。",
+    "response_rejected": "已拒绝。",
+    "not_found": "已处理完毕或未找到该文件夹。"
+  },
+  "settings": {
+    "admin_only": "此命令仅限管理员执行。",
+    "action_set": "检测处置措施已设置为 **{action}**。",
+    "log_channel_set": "日志频道已设置为 {channel}。",
+    "log_channel_disabled": "已禁用日志频道。",
+    "language_set": "语言已设置为 **{language}**。",
+    "current_title": "⚙️ 当前设置",
+    "field_action": "检测处置措施",
+    "field_log_channel": "日志频道",
+    "field_language": "语言",
+    "not_set": "未设置",
+    "lang_auto": "自动 ({locale})"
+  },
+  "admin": {
+    "owner_only": "此命令仅限机器人所有者使用。",
+    "retrain_in_progress": "当前正在重新训练中，请稍候。",
+    "retrain_started": "正在开始重新训练模型...",
+    "retrain_queued": "已有其他重新训练任务在执行中，完成后将按序开始。",
+    "retrain_starting_channel": "已开始重新训练模型，请稍候（其他机器人功能仍可正常运行）...",
+    "retrain_completed": "模型重新训练完成！已更新最新图片模式并更新检测模型。",
+    "retrain_error": "模型重新训练时发生错误: {error}",
+    "status_title": "机器人状态",
+    "model": "训练模型",
+    "retrain_status": "重新训练状态",
+    "status_running": "运行中",
+    "status_idle": "空闲",
+    "pending_reviews": "待审核数量",
+    "reload_success": "模型权重重新加载成功。",
+    "reload_failed": "模型权重重新加载失败: {error}"
+  },
+  "report": {
+    "admin_only": "此命令仅限管理员执行。",
+    "no_images": "此消息未附带任何图片。",
+    "no_review_channel": "未配置 REVIEW_CHANNEL_ID，请检查 .env 文件。",
+    "success": "已临时保存 {count} 张图片，并向审核频道发送了审核请求。",
+    "error": "举报诈骗处理过程中发生错误: {error}"
+  }
+}

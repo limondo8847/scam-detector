@@ -1,0 +1,79 @@
+{
+  "language_name": "Deutsch",
+  "actions": {
+    "delete": "Nur löschen",
+    "timeout": "Auszeit ({minutes} Min.)",
+    "kick": "Kicken",
+    "ban": "Bannen"
+  },
+  "detection": {
+    "warn_prefix": "{mention} Verdächtiges Betrugsbild erkannt (Vertrauen: {confidence}%).",
+    "action_delete": "Nachricht wurde automatisch gelöscht.",
+    "action_timeout": "Für {minutes} Minuten stummgeschaltet (Auszeit).",
+    "action_kick": "Vom Server gekickt.",
+    "action_ban": "Vom Server gebannt."
+  },
+  "log": {
+    "title": "Betrugsbild erkannt",
+    "sender": "Absender",
+    "channel": "Kanal",
+    "confidence": "Vertrauen",
+    "action": "Ergriffene Maßnahme",
+    "message_id": "Nachrichten-ID"
+  },
+  "review": {
+    "auto_title": "🤖 Automatische Erkennung — Überprüfungsanfrage für Trainingsmaterial",
+    "manual_title": "Überprüfungsanfrage für verdächtiges Bild",
+    "sender": "Absender",
+    "reporter": "Gemeldet von",
+    "original_poster": "Ursprünglicher Autor",
+    "image_count": "Bilder ({count})",
+    "confidence": "Vertrauen",
+    "temp_storage": "Temporärer Speicherort",
+    "message_id": "Nachrichten-ID",
+    "btn_approve": "Genehmigen (Als Trainingsmaterial speichern)",
+    "btn_reject": "Ablehnen (Verwerfen)",
+    "msg_approved": "**Genehmigt** — Als Trainingsmaterial in `{dest}` gespeichert.",
+    "msg_rejected": "**Abgelehnt** — Bilder verworfen.",
+    "response_approved": "Genehmigt.",
+    "response_rejected": "Abgelehnt.",
+    "not_found": "Bereits verarbeitet oder Ordner nicht gefunden."
+  },
+  "settings": {
+    "admin_only": "Dieser Befehl kann nur von Administratoren ausgeführt werden.",
+    "action_set": "Erkennungsmaßnahme auf **{action}** festgelegt.",
+    "log_channel_set": "Protokollkanal auf {channel} festgelegt.",
+    "log_channel_disabled": "Protokollkanal deaktiviert.",
+    "language_set": "Sprache wurde auf **{language}** festgelegt.",
+    "current_title": "⚙️ Aktuelle Einstellungen",
+    "field_action": "Erkennungsmaßnahme",
+    "field_log_channel": "Protokollkanal",
+    "field_language": "Sprache",
+    "not_set": "Nicht konfiguriert",
+    "lang_auto": "Automatisch ({locale})"
+  },
+  "admin": {
+    "owner_only": "Dieser Befehl kann nur vom Bot-Besitzer verwendet werden.",
+    "retrain_in_progress": "Das erneute Training läuft bereits. Bitte warten.",
+    "retrain_started": "Erneutes Training des Modells wird gestartet...",
+    "retrain_queued": "Eine andere Trainingsaufgabe läuft bereits. Startet in Kürze.",
+    "retrain_starting_channel": "Erneutes Training des Modells gestartet. Bitte warten (andere Bot-Funktionen bleiben verfügbar)...",
+    "retrain_completed": "Modelltraining abgeschlossen! Mit den neuesten Bildmustern aktualisiert.",
+    "retrain_error": "Fehler beim erneuten Modelltraining: {error}",
+    "status_title": "Bot-Status",
+    "model": "Trainingsmodell",
+    "retrain_status": "Trainingsstatus",
+    "status_running": "Läuft",
+    "status_idle": "Bereit",
+    "pending_reviews": "Ausstehende Überprüfungen",
+    "reload_success": "Modellgewichte erfolgreich neu geladen.",
+    "reload_failed": "Fehler beim Neuladen der Modellgewichte: {error}"
+  },
+  "report": {
+    "admin_only": "Dieser Befehl kann nur von Administratoren ausgeführt werden.",
+    "no_images": "An diese Nachricht sind keine Bilder angehängt.",
+    "no_review_channel": "REVIEW_CHANNEL_ID ist nicht konfiguriert. Bitte überprüfe die .env-Datei.",
+    "success": "{count} Bild(er) temporär gespeichert und Überprüfungsanfrage gesendet.",
+    "error": "Fehler beim Melden des Betrugs: {error}"
+  }
+}

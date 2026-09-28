@@ -1,0 +1,79 @@
+{
+  "language_name": "العربية",
+  "actions": {
+    "delete": "حذف فقط",
+    "timeout": "مهلة ({minutes} دقيقة)",
+    "kick": "طرد",
+    "ban": "حظر (Ban)"
+  },
+  "detection": {
+    "warn_prefix": "{mention} تم اكتشاف صورة احتيال مشبوهة (نسبة الثقة: {confidence}%).",
+    "action_delete": "تم حذف الرسالة تلقائيًا.",
+    "action_timeout": "تم تطبيق مهلة زمنية لمدة {minutes} دقيقة.",
+    "action_kick": "تم الطرد من الخادم.",
+    "action_ban": "تم الحظر من الخادم."
+  },
+  "log": {
+    "title": "تم اكتشاف صورة احتيالية",
+    "sender": "المرسل",
+    "channel": "القناة",
+    "confidence": "نسبة الثقة",
+    "action": "الإجراء المتخذ",
+    "message_id": "معرف الرسالة"
+  },
+  "review": {
+    "auto_title": "🤖 كشف تلقائي — طلب مراجعة مواد التدريب",
+    "manual_title": "طلب مراجعة صورة احتيالية",
+    "sender": "المرسل",
+    "reporter": "تم الإبلاغ بواسطة",
+    "original_poster": "الناشر الأصلي",
+    "image_count": "الصور ({count})",
+    "confidence": "نسبة الثقة",
+    "temp_storage": "مكان التخزين المؤقت",
+    "message_id": "معرف الرسالة",
+    "btn_approve": "موافقة (حفظ للتدريب)",
+    "btn_reject": "رفض (تجاهل)",
+    "msg_approved": "**تمت الموافقة** — تم الحفظ في `{dest}` كمادة تدريبية.",
+    "msg_rejected": "**تم الرفض** — تم تجاهل الصور.",
+    "response_approved": "تمت الموافقة.",
+    "response_rejected": "تم الرفض.",
+    "not_found": "تمت معالجته مسبقًا أو لم يتم العثور على المجلد."
+  },
+  "settings": {
+    "admin_only": "يمكن للمسؤولين فقط تنفيذ هذا الأمر.",
+    "action_set": "تم تعيين إجراء الكشف إلى **{action}**.",
+    "log_channel_set": "تم تعيين قناة السجلات إلى {channel}.",
+    "log_channel_disabled": "تم تعطيل قناة السجلات.",
+    "language_set": "تم ضبط اللغة إلى **{language}**.",
+    "current_title": "⚙️ الإعدادات الحالية",
+    "field_action": "إجراء الكشف",
+    "field_log_channel": "قناة السجلات",
+    "field_language": "اللغة",
+    "not_set": "غير محدد",
+    "lang_auto": "تلقائي ({locale})"
+  },
+  "admin": {
+    "owner_only": "هذا الأمر متاح فقط لمالك البوت.",
+    "retrain_in_progress": "عملية إعادة التدريب جارية بالفعل. يرجى الانتظار.",
+    "retrain_started": "بدء إعادة تدريب النموذج...",
+    "retrain_queued": "توجد مهمة إعادة تدريب أخرى قيد التشغيل. ستبدأ عند الانتهاء.",
+    "retrain_starting_channel": "تم بدء إعادة تدريب النموذج. يرجى الانتظار...",
+    "retrain_completed": "اكتملت إعادة تدريب النموذج! تم تحديث النموذج بأحدث الأنماط.",
+    "retrain_error": "حدث خطأ أثناء إعادة تدريب النموذج: {error}",
+    "status_title": "حالة البوت",
+    "model": "نموذج التدريب",
+    "retrain_status": "حالة إعادة التدريب",
+    "status_running": "قيد التشغيل",
+    "status_idle": "خامل",
+    "pending_reviews": "في انتظار المراجعة",
+    "reload_success": "تمت إعادة تحميل أوزان النموذج بنجاح.",
+    "reload_failed": "فشل في إعادة تحميل أوزان النموذج: {error}"
+  },
+  "report": {
+    "admin_only": "يمكن للمسؤولين فقط تنفيذ هذا الأمر.",
+    "no_images": "لا توجد صور مرفقة بهذه الرسالة.",
+    "no_review_channel": "لم يتم تكوين REVIEW_CHANNEL_ID. يرجى التحقق من ملف .env.",
+    "success": "تم حفظ {count} صورة مؤقتًا وإرسال طلب المراجعة.",
+    "error": "حدث خطأ أثناء الإبلاغ عن الاحتيال: {error}"
+  }
+}

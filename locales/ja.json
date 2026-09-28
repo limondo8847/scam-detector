@@ -1,0 +1,79 @@
+{
+  "language_name": "日本語",
+  "actions": {
+    "delete": "削除のみ",
+    "timeout": "タイムアウト（{minutes}分）",
+    "kick": "キック",
+    "ban": "BAN"
+  },
+  "detection": {
+    "warn_prefix": "{mention} 詐欺の疑いがある画像（確信度: {confidence}%）を検出しました。",
+    "action_delete": "メッセージを自動削除しました。",
+    "action_timeout": "{minutes}分間タイムアウトしました。",
+    "action_kick": "サーバーからキックしました。",
+    "action_ban": "サーバーからBANしました。"
+  },
+  "log": {
+    "title": "詐欺画像を検知しました",
+    "sender": "送信者",
+    "channel": "チャンネル",
+    "confidence": "確信度",
+    "action": "措置",
+    "message_id": "メッセージID"
+  },
+  "review": {
+    "auto_title": "🤖 自動検知 — 学習素材レビュー依頼",
+    "manual_title": "詐欺画像レビュー依頼",
+    "sender": "送信者",
+    "reporter": "報告者",
+    "original_poster": "元の投稿者",
+    "image_count": "画像数（{count}枚）",
+    "confidence": "確信度",
+    "temp_storage": "一時保管先",
+    "message_id": "メッセージID",
+    "btn_approve": "承認（学習素材として保管）",
+    "btn_reject": "却下（破棄）",
+    "msg_approved": "**承認済み** — `{dest}` に学習素材として保管しました。",
+    "msg_rejected": "**却下済み** — 画像を破棄しました。",
+    "response_approved": "承認しました。",
+    "response_rejected": "却下しました。",
+    "not_found": "既に処理済みか、フォルダが見つかりません。"
+  },
+  "settings": {
+    "admin_only": "このコマンドは管理者のみ実行できます。",
+    "action_set": "検知時の措置を **{action}** に設定しました。",
+    "log_channel_set": "ログチャンネルを {channel} に設定しました。",
+    "log_channel_disabled": "ログチャンネルを無効化しました。",
+    "language_set": "言語設定を **{language}** に変更しました。",
+    "current_title": "⚙️ 現在の設定",
+    "field_action": "検知時の措置",
+    "field_log_channel": "ログチャンネル",
+    "field_language": "言語",
+    "not_set": "未設定",
+    "lang_auto": "自動 ({locale})"
+  },
+  "admin": {
+    "owner_only": "このコマンドはBotオーナーのみ使用できます。",
+    "retrain_in_progress": "現在再学習中です。完了までお待ちください。",
+    "retrain_started": "モデルの再学習を開始します...",
+    "retrain_queued": "他の再学習タスクが実行中です。完了次第、順次開始されます。",
+    "retrain_starting_channel": "モデルの再学習を開始しました。しばらくお待ちください（他のボット機能は通常通り動作し続けます）...",
+    "retrain_completed": "モデルの再学習が完了しました！最新の画像パターンが学習され、検知モデルが更新されました。",
+    "retrain_error": "モデルの再学習中にエラーが発生しました: {error}",
+    "status_title": "Bot ステータス",
+    "model": "学習モデル",
+    "retrain_status": "再学習状態",
+    "status_running": "実行中",
+    "status_idle": "待機中",
+    "pending_reviews": "審査待ち",
+    "reload_success": "モデルの重みを再読み込みしました。",
+    "reload_failed": "モデルの再読み込みに失敗しました: {error}"
+  },
+  "report": {
+    "admin_only": "このコマンドは管理者のみ実行できます。",
+    "no_images": "このメッセージには画像が添付されていません。",
+    "no_review_channel": "REVIEW_CHANNEL_ID が設定されていません。.env を確認してください。",
+    "success": "{count} 枚の画像を一時保管し、承認チャンネルにレビュー依頼を送信しました。",
+    "error": "詐欺の報告処理中にエラーが発生しました: {error}"
+  }
+}
