@@ -6,6 +6,9 @@ import {
   BellRing,
   Globe2,
   RefreshCw,
+  Link2,
+  FileCode,
+  MailWarning,
 } from 'lucide-react';
 import CountUp from './CountUp';
 import ScrollReveal from './ScrollReveal';
@@ -17,6 +20,9 @@ const icons = [
   BellRing,
   Globe2,
   RefreshCw,
+  Link2,
+  FileCode,
+  MailWarning,
 ];
 
 export default function Features({ t }) {

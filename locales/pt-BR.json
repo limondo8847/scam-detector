@@ -11,7 +11,9 @@
     "action_delete": "Mensagem excluída automaticamente.",
     "action_timeout": "Colocado em castigo por {minutes} minutos.",
     "action_kick": "Expulso do servidor.",
-    "action_ban": "Banido do servidor."
+    "action_ban": "Banido do servidor.",
+    "warn_url_prefix": "{mention} URL perigosa detectada ({threat_type}).",
+    "warn_file_prefix": "{mention} Arquivo suspeito de malware detectado ({threat_name})."
   },
   "log": {
     "title": "Imagem de golpe detectada",
@@ -19,7 +21,15 @@
     "channel": "Canal",
     "confidence": "Confiança",
     "action": "Ação tomada",
-    "message_id": "ID da mensagem"
+    "message_id": "ID da mensagem",
+    "url_title": "URL perigosa detectada",
+    "url": "URL",
+    "threat_type": "Tipo de ameaça",
+    "source": "Fonte de detecção",
+    "file_title": "Arquivo malicioso detectado",
+    "filename": "Nome do arquivo",
+    "threat_name": "Nome da ameaça",
+    "detection_rate": "Taxa de detecção"
   },
   "review": {
     "auto_title": "🤖 Detecção automática — Solicitação de revisão de material de treino",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID não está configurado. Verifique o arquivo .env.",
     "success": "{count} imagem(ns) salva(s) temporariamente e solicitação de revisão enviada.",
     "error": "Ocorreu um erro ao denunciar o golpe: {error}"
+  },
+  "hijack_warning": {
+    "title": "Sua conta pode ter sido comprometida",
+    "description": "Detectamos o envio de uma imagem identificada como golpe a partir da sua conta.\n(Se for um falso positivo, desconsidere esta mensagem.)\n\nRecomendamos seguir os passos abaixo:",
+    "mobile_title": "【No celular】",
+    "mobile_steps": "Vá até o seu nome no canto inferior esquerdo → Configurações (engrenagem) → Conta → Senha para redefinir.\nDepois, volte uma tela e desconecte apps suspeitos em 'Aplicativos autorizados'.",
+    "pc_title": "【No PC / Navegador】",
+    "pc_steps": "Clique na engrenagem no canto inferior esquerdo → Conta → 'Editar' ao lado da senha para redefinir.\nDepois, no menu à esquerda, vá em 'Aplicativos autorizados', role e revogue apps suspeitos.",
+    "footer": "Os locais e nomes dos itens podem variar ligeiramente conforme a versão.",
+    "description_url": "Detectamos o envio de um link considerado perigoso (phishing ou golpe) a partir da sua conta.\n(Se for um falso positivo, desconsidere esta mensagem.)\n\nRecomendamos seguir os passos abaixo:",
+    "description_file": "Detectamos o envio de um arquivo identificado como malware a partir da sua conta.\n(Se for um falso positivo, desconsidere esta mensagem.)\n\nRecomendamos seguir os passos abaixo:"
   }
 }

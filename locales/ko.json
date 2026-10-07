@@ -11,7 +11,9 @@
     "action_delete": "메시지를 자동으로 삭제했습니다.",
     "action_timeout": "{minutes}분 동안 타임아웃되었습니다.",
     "action_kick": "서버에서 추방되었습니다.",
-    "action_ban": "서버에서 차단되었습니다."
+    "action_ban": "서버에서 차단되었습니다.",
+    "warn_url_prefix": "{mention} 위험한 URL({threat_type})이 감지되었습니다.",
+    "warn_file_prefix": "{mention} 악성코드로 의심되는 파일({threat_name})이 감지되었습니다."
   },
   "log": {
     "title": "사기 이미지 감지됨",
@@ -19,7 +21,15 @@
     "channel": "채널",
     "confidence": "신뢰도",
     "action": "조치",
-    "message_id": "메시지 ID"
+    "message_id": "메시지 ID",
+    "url_title": "위험한 URL 감지됨",
+    "url": "URL",
+    "threat_type": "위협 유형",
+    "source": "감지 출처",
+    "file_title": "악성 파일 감지됨",
+    "filename": "파일명",
+    "threat_name": "위협 이름",
+    "detection_rate": "감지 엔진 수"
   },
   "review": {
     "auto_title": "🤖 자동 감지 — 학습 데이터 검토 요청",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID 가 설정되어 있지 않습니다. .env 파일을 확인해주세요.",
     "success": "{count}장의 이미지를 임시 보관하고 검토 채널로 검토 요청을 보냈습니다.",
     "error": "사기 신고 처리 중 오류가 발생했습니다: {error}"
+  },
+  "hijack_warning": {
+    "title": "계정이 해킹당했을 가능성이 있습니다",
+    "description": "귀하의 계정에서 사기로 인식된 이미지가 전송된 것이 확인되었습니다.\n(오탐인 경우 이 메시지를 무시해 주세요.)\n\n다음 절차를 진행하는 것을 권장합니다:",
+    "mobile_title": "【모바일의 경우】",
+    "mobile_steps": "왼쪽 아래 이름 → 설정(톱니바퀴) → 계정 → 비밀번호에서 비밀번호를 재설정하세요.\n그런 다음 이전으로 돌아가 '인증된 앱'에서 의심스러운 앱의 연동을 해제하세요.",
+    "pc_title": "【PC, 브라우저의 경우】",
+    "pc_steps": "왼쪽 아래 톱니바퀴 → 계정 → 비밀번호 오른쪽 '수정'에서 비밀번호를 재설정하세요.\n그런 다음 왼쪽 메뉴에서 '인증된 앱'으로 이동해 스크롤 후 의심스러운 앱을 연결 해제하세요.",
+    "footer": "항목의 위치나 명칭은 버전에 따라 약간 다를 수 있습니다",
+    "description_url": "귀하의 계정에서 위험한 링크(피싱 또는 스캠 URL)가 전송된 것이 확인되었습니다.\n(오탐인 경우 이 메시지를 무시해 주세요.)\n\n다음 절차를 진행하는 것을 권장합니다:",
+    "description_file": "귀하의 계정에서 악성 소프트웨어로 인식된 파일이 전송된 것이 확인되었습니다.\n(오탐인 경우 이 메시지를 무시해 주세요.)\n\n다음 절차를 진행하는 것을 권장합니다:"
   }
 }

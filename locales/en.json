@@ -11,7 +11,9 @@
     "action_delete": "Automatically deleted the message.",
     "action_timeout": "Timed out for {minutes} minutes.",
     "action_kick": "Kicked from the server.",
-    "action_ban": "Banned from the server."
+    "action_ban": "Banned from the server.",
+    "warn_url_prefix": "{mention} Detected a dangerous URL ({threat_type}).",
+    "warn_file_prefix": "{mention} Detected a suspected malware file ({threat_name})."
   },
   "log": {
     "title": "Scam Image Detected",
@@ -19,7 +21,15 @@
     "channel": "Channel",
     "confidence": "Confidence",
     "action": "Action Taken",
-    "message_id": "Message ID"
+    "message_id": "Message ID",
+    "url_title": "Dangerous URL Detected",
+    "url": "URL",
+    "threat_type": "Threat Type",
+    "source": "Detection Source",
+    "file_title": "Malware File Detected",
+    "filename": "Filename",
+    "threat_name": "Threat Name",
+    "detection_rate": "Detection Rate"
   },
   "review": {
     "auto_title": "🤖 Auto Detection — Training Material Review Request",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID is not configured. Please check .env.",
     "success": "Temporarily stored {count} image(s) and sent a review request to the review channel.",
     "error": "An error occurred while reporting scam: {error}"
+  },
+  "hijack_warning": {
+    "title": "Your account may have been compromised",
+    "description": "We detected an image identified as a scam sent from your account.\n(If this is a false positive, please disregard this message.)\n\nWe recommend taking the following steps:",
+    "mobile_title": "【On Mobile】",
+    "mobile_steps": "Go to your name at bottom left → Settings (gear icon) → Account → Password to reset your password.\nNext, go back one screen and deauthorize any suspicious apps under 'Authorized Apps'.",
+    "pc_title": "【On PC / Browser】",
+    "pc_steps": "Click the gear icon at bottom left → Account → 'Edit' next to Password to reset your password.\nNext, go to 'Authorized Apps' in the left menu, scroll down, and deauthorize suspicious apps.",
+    "footer": "Menu item names and locations may vary slightly depending on your version.",
+    "description_url": "We detected a link identified as dangerous (phishing or scam URL) sent from your account.\n(If this is a false positive, please disregard this message.)\n\nWe recommend taking the following steps:",
+    "description_file": "We detected a file identified as malware sent from your account.\n(If this is a false positive, please disregard this message.)\n\nWe recommend taking the following steps:"
   }
 }

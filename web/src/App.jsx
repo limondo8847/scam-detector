@@ -24,21 +24,36 @@ export default function App() {
     return 'home';
   });
 
-  // 言語状態の初期化
+  // 言語状態の初期化（保存設定またはブラウザ言語から判定）
   const [currentLang, setCurrentLang] = useState(() => {
     const saved = localStorage.getItem('scam_detector_lang');
     if (saved && translations[saved]) return saved;
-    const browserLang = navigator.language.slice(0, 2);
-    if (browserLang === 'ja') return 'ja';
-    if (browserLang === 'zh') return 'zh-CN';
-    if (browserLang === 'es') return 'es';
-    if (browserLang === 'pt') return 'pt-BR';
-    if (browserLang === 'fr') return 'fr';
-    if (browserLang === 'de') return 'de';
-    if (browserLang === 'ko') return 'ko';
-    if (browserLang === 'ru') return 'ru';
-    if (browserLang === 'ar') return 'ar';
-    return 'ja';
+
+    const browserLangs = (navigator.languages && navigator.languages.length > 0)
+      ? navigator.languages
+      : [navigator.language || 'ja'];
+
+    for (const rawLang of browserLangs) {
+      if (!rawLang) continue;
+      const lang = rawLang.toLowerCase();
+
+      if (lang === 'zh-tw' || lang === 'zh-hk' || lang === 'zh-mo' || lang.includes('hant')) {
+        if (translations['zh-TW']) return 'zh-TW';
+      }
+      if (lang.startsWith('zh')) {
+        if (translations['zh-CN']) return 'zh-CN';
+      }
+      if (lang.startsWith('pt')) {
+        if (translations['pt-BR']) return 'pt-BR';
+      }
+
+      const shortCode = lang.slice(0, 2);
+      if (translations[shortCode]) {
+        return shortCode;
+      }
+    }
+
+    return translations['en'] ? 'en' : 'ja';
   });
 
   // テーマ状態（ダーク/ライト）の初期化

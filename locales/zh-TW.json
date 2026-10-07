@@ -11,7 +11,9 @@
     "action_delete": "已自動刪除該訊息。",
     "action_timeout": "已被禁言 {minutes} 分鐘。",
     "action_kick": "已被踢出伺服器。",
-    "action_ban": "已被封鎖。"
+    "action_ban": "已被封鎖。",
+    "warn_url_prefix": "{mention} 偵測到危險網址 ({threat_type})。",
+    "warn_file_prefix": "{mention} 偵測到疑似惡意檔案 ({threat_name})。"
   },
   "log": {
     "title": "偵測到詐騙圖片",
@@ -19,7 +21,15 @@
     "channel": "頻道",
     "confidence": "信心度",
     "action": "處置措施",
-    "message_id": "訊息 ID"
+    "message_id": "訊息 ID",
+    "url_title": "偵測到危險網址",
+    "url": "網址",
+    "threat_type": "威脅類型",
+    "source": "偵測來源",
+    "file_title": "偵測到惡意檔案",
+    "filename": "檔案名稱",
+    "threat_name": "威脅名稱",
+    "detection_rate": "檢出引擎數"
   },
   "review": {
     "auto_title": "🤖 自動偵測 — 訓練素材審核請求",
@@ -75,5 +85,16 @@
     "no_review_channel": "未設定 REVIEW_CHANNEL_ID，請檢查 .env 檔案。",
     "success": "已暫存 {count} 張圖片，並向審核頻道發送了審核請求。",
     "error": "檢舉詐騙處理過程中發生錯誤: {error}"
+  },
+  "hijack_warning": {
+    "title": "您的帳號可能已被盜用",
+    "description": "系統偵測到您的帳號發送了被判定為詐騙的圖片。\n(若為誤判，請忽略此訊息。)\n\n建議您儘速執行以下步驟：",
+    "mobile_title": "【行動裝置版】",
+    "mobile_steps": "前往左下角個人名稱 → 設定(齒輪圖示) → 帳號 → 密碼 以重設密碼。\n接著返回上一頁，在「已授權的應用程式」中解除可疑應用程式的授權。",
+    "pc_title": "【電腦版 / 瀏覽器】",
+    "pc_steps": "點擊左下角齒輪圖示 → 帳號 → 密碼旁邊的「編輯」以重設密碼。\n接著在左側選單中前往「已授權的應用程式」，向下捲動解除可疑應用程式的授權。",
+    "footer": "選項的位置和名稱可能會因版本不同而有些微差異",
+    "description_url": "系統偵測到您的帳號發送了被判定為危險的連結（釣魚或詐騙網址）。\n(若為誤判，請忽略此訊息。)\n\n建議您儘速執行以下步驟：",
+    "description_file": "系統偵測到您的帳號發送了被判定為惡意軟體的檔案。\n(若為誤判，請忽略此訊息。)\n\n建議您儘速執行以下步驟："
   }
 }

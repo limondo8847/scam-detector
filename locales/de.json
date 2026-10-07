@@ -11,7 +11,9 @@
     "action_delete": "Nachricht wurde automatisch gelöscht.",
     "action_timeout": "Für {minutes} Minuten stummgeschaltet (Auszeit).",
     "action_kick": "Vom Server gekickt.",
-    "action_ban": "Vom Server gebannt."
+    "action_ban": "Vom Server gebannt.",
+    "warn_url_prefix": "{mention} Gefährliche URL erkannt ({threat_type}).",
+    "warn_file_prefix": "{mention} Mutmaßliche Malware-Datei erkannt ({threat_name})."
   },
   "log": {
     "title": "Betrugsbild erkannt",
@@ -19,7 +21,15 @@
     "channel": "Kanal",
     "confidence": "Vertrauen",
     "action": "Ergriffene Maßnahme",
-    "message_id": "Nachrichten-ID"
+    "message_id": "Nachrichten-ID",
+    "url_title": "Gefährliche URL erkannt",
+    "url": "URL",
+    "threat_type": "Bedrohungstyp",
+    "source": "Erkennungsquelle",
+    "file_title": "Schädliche Datei erkannt",
+    "filename": "Dateiname",
+    "threat_name": "Bedrohungsname",
+    "detection_rate": "Erkennungsrate"
   },
   "review": {
     "auto_title": "🤖 Automatische Erkennung — Überprüfungsanfrage für Trainingsmaterial",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID ist nicht konfiguriert. Bitte überprüfe die .env-Datei.",
     "success": "{count} Bild(er) temporär gespeichert und Überprüfungsanfrage gesendet.",
     "error": "Fehler beim Melden des Betrugs: {error}"
+  },
+  "hijack_warning": {
+    "title": "Dein Konto wurde möglicherweise kompromittiert",
+    "description": "Von deinem Konto wurde ein als Betrug erkanntes Bild gesendet.\n(Falls es sich um einen Fehlalarm handelt, ignoriere diese Nachricht bitte.)\n\nWir empfehlen die folgenden Schritte:",
+    "mobile_title": "【Auf dem Smartphone】",
+    "mobile_steps": "Gehe unten links auf deinen Namen → Einstellungen (Zahnrad) → Benutzerkonto → Passwort, um es zurückzusetzen.\nGehe dann einen Schritt zurück und trenne verdächtige Apps unter 'Autorisierte Apps'.",
+    "pc_title": "【Auf dem PC / Browser】",
+    "pc_steps": "Klicke unten links auf das Zahnrad → Benutzerkonto → 'Bearbeiten' neben Passwort, um es zurückzusetzen.\nWähle dann links 'Autorisierte Apps', scrolle nach unten und trenne verdächtige Apps.",
+    "footer": "Die Bezeichnungen und Positionen können je nach Version leicht abweichen.",
+    "description_url": "Von deinem Konto wurde ein als gefährlich erkannter Link (Phishing oder Betrugs-URL) gesendet.\n(Falls es sich um einen Fehlalarm handelt, ignoriere diese Nachricht bitte.)\n\nWir empfehlen die folgenden Schritte:",
+    "description_file": "Von deinem Konto wurde eine als Malware erkannte Datei gesendet.\n(Falls es sich um einen Fehlalarm handelt, ignoriere diese Nachricht bitte.)\n\nWir empfehlen die folgenden Schritte:"
   }
 }

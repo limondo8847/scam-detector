@@ -1,24 +1,86 @@
-import React from 'react';
-import { Cpu, Sliders, Languages, ArrowRight, CheckCircle2, Scan } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  Cpu,
+  Sliders,
+  Languages,
+  ArrowRight,
+  CheckCircle2,
+  Scan,
+  FileImage,
+  Link2,
+  ShieldAlert,
+  MailWarning
+} from 'lucide-react';
 import CountUp from './CountUp';
 
 export default function Hero({ t, onNavigate }) {
-  // タイトル内の {highlight} を青色テキストに置換
+  // 切り替え単語リスト
+  const rotatingWords = t.hero.rotatingWords || ['詐欺画像', '危険なURL', 'ウイルス', 'マルウェア'];
+  const [wordIndex, setWordIndex] = useState(0);
+  const [fadeState, setFadeState] = useState('in');
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setFadeState('out');
+      setTimeout(() => {
+        setWordIndex((prev) => (prev + 1) % rotatingWords.length);
+        setFadeState('in');
+      }, 250);
+    }, 2800);
+
+    return () => clearInterval(timer);
+  }, [rotatingWords]);
+
+  // タイトル内の {highlight} と「詐欺画像」部分をアニメーション要素に置換
   const renderTitle = () => {
-    const rawTitle = t.hero.title || '';
+    let rawTitle = t.hero.title || '';
     const highlight = t.hero.titleHighlight || '';
-    if (highlight && rawTitle.includes('{highlight}')) {
-      const parts = rawTitle.split('{highlight}');
-      return (
-        <>
-          {parts[0]}
-          <span className="text-blue-600 dark:text-blue-400 font-extrabold">{highlight}</span>
-          {parts[1]}
-        </>
-      );
+
+    // プレースホルダー {target} がなければ既知の対象語を置換
+    if (!rawTitle.includes('{target}')) {
+      const knownTargets = [
+        rotatingWords[0],
+        '詐欺画像', 'Scam Images', 'imágenes de estafa', 'imágenes fraudulentas', '诈骗图片',
+        '詐騙圖片', '스캠 이미지', 'images frauduleuses', 'Betrugsbildern',
+        'imagens fraudulentas', 'мошеннических изображений',
+        'धोखाधड़ी वाली छवियों', 'প্রতারণামূলক ছবি', 'الصور الاحتيالية'
+      ];
+      for (const kt of knownTargets) {
+        if (kt && rawTitle.includes(kt)) {
+          rawTitle = rawTitle.replace(kt, '{target}');
+          break;
+        }
+      }
     }
-    return rawTitle;
+
+    const tokens = rawTitle.split(/(\{highlight\}|\{target\})/g);
+    return tokens.map((token, i) => {
+      if (token === '{highlight}') {
+        return (
+          <span key={i} className="text-blue-600 dark:text-blue-400 font-extrabold">
+            {highlight}
+          </span>
+        );
+      }
+      if (token === '{target}') {
+        return (
+          <span
+            key={i}
+            className={`inline-block transition-all duration-300 transform ${
+              fadeState === 'in'
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 -translate-y-1'
+            } text-red-600 dark:text-red-400 font-extrabold`}
+          >
+            {rotatingWords[wordIndex % rotatingWords.length]}
+          </span>
+        );
+      }
+      return token;
+    });
   };
+
+  const threatBadges = t.hero.threatBadges;
 
   return (
     <section className="py-16 md:py-24 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 transition-colors">
@@ -38,6 +100,28 @@ export default function Hero({ t, onNavigate }) {
           <p className="mt-5 text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
             {t.hero.subtitle}
           </p>
+
+          {/* 保護機能バッジ */}
+          {threatBadges && (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-300">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <FileImage className="w-3.5 h-3.5 text-blue-500" />
+                <span>{threatBadges.images}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <Link2 className="w-3.5 h-3.5 text-emerald-500" />
+                <span>{threatBadges.urls}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <ShieldAlert className="w-3.5 h-3.5 text-red-500" />
+                <span>{threatBadges.files}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <MailWarning className="w-3.5 h-3.5 text-amber-500" />
+                <span>{threatBadges.dm}</span>
+              </span>
+            </div>
+          )}
 
           {/* CTAボタン群 */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">

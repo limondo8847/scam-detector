@@ -9,6 +9,8 @@ from discord.ext import commands
 from dotenv import load_dotenv
 from detector import ScamDetector
 from train import train_model
+from url_detector import URLDetector
+from file_detector import FileDetector
 from i18n import (
     t,
     resolve_locale,
@@ -22,6 +24,9 @@ load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
 REVIEW_CHANNEL_ID = os.getenv("REVIEW_CHANNEL_ID")
+GOOGLE_SAFE_BROWSING_API_KEY = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY")
+URLSCAN_API_KEY = os.getenv("URLSCAN_API_KEY")
+METADEFENDER_API_KEY = os.getenv("METADEFENDER_API_KEY")
 
 # BOTオーナーのDiscordユーザーID（特権コマンドが使用可能な唯一のユーザ）
 OWNER_ID = 1439871778632503361
@@ -37,6 +42,33 @@ ACTION_BAN     = "ban"      # BAN（+削除）
 
 # タイムアウトのデフォルト時間（分）
 DEFAULT_TIMEOUT_MINUTES = 60
+
+def create_hijack_warning_embed(lang: str = DEFAULT_LOCALE, notice_type: str = "image", is_url: bool = False) -> discord.Embed:
+    """アカウント乗っ取りの注意喚起用Embedを作成する"""
+    if is_url or notice_type == "url":
+        desc_key = "hijack_warning.description_url"
+    elif notice_type == "file":
+        desc_key = "hijack_warning.description_file"
+    else:
+        desc_key = "hijack_warning.description"
+
+    embed = discord.Embed(
+        title=t("hijack_warning.title", lang),
+        description=t(desc_key, lang),
+        color=discord.Color.red()
+    )
+    embed.add_field(
+        name=t("hijack_warning.mobile_title", lang),
+        value=t("hijack_warning.mobile_steps", lang),
+        inline=False
+    )
+    embed.add_field(
+        name=t("hijack_warning.pc_title", lang),
+        value=t("hijack_warning.pc_steps", lang),
+        inline=False
+    )
+    embed.set_footer(text=t("hijack_warning.footer", lang))
+    return embed
 
 
 def load_config() -> dict:
@@ -87,6 +119,15 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 # 詐欺検出器の初期化（モデルがなければ自動で初期学習が実行されます）
 detector = ScamDetector(model_path="scam_detector.pth", threshold=0.85)
+
+# 危険URL検出器の初期化（Google Safe Browsing / urlscan.io）
+url_detector = URLDetector(
+    google_api_key=GOOGLE_SAFE_BROWSING_API_KEY,
+    urlscan_api_key=URLSCAN_API_KEY
+)
+
+# ファイルマルウェア検査器の初期化（MetaDefender Cloud）
+file_detector = FileDetector(api_key=METADEFENDER_API_KEY)
 
 # 再学習タスクのロック（複数同時実行によるCPU過負荷や競合を防止）
 training_lock = asyncio.Lock()
@@ -184,6 +225,18 @@ async def on_ready():
     if not REVIEW_CHANNEL_ID:
         print("警告: REVIEW_CHANNEL_ID が設定されていません。承認フローが機能しません。")
 
+    if GOOGLE_SAFE_BROWSING_API_KEY:
+        print("URL検知: Google Safe Browsing API が有効です。")
+    if URLSCAN_API_KEY:
+        print("URL検知: urlscan.io API が有効です。")
+    if not GOOGLE_SAFE_BROWSING_API_KEY and not URLSCAN_API_KEY:
+        print("警告: GOOGLE_SAFE_BROWSING_API_KEY および URLSCAN_API_KEY が未設定です。.env を設定するとURL検知が機能します。")
+
+    if METADEFENDER_API_KEY:
+        print("ファイル検査: MetaDefender Cloud API が有効です。")
+    else:
+        print("警告: METADEFENDER_API_KEY が未設定です。.env を設定すると添付ファイルのマルウェア検査が機能します。")
+
 
 # メッセージ監視イベント
 @bot.event
@@ -191,11 +244,168 @@ async def on_message(message):
     if message.author.bot:
         return
 
+    # メッセージ本文内のURLを検査
+    if message.content:
+        try:
+            url_result = await url_detector.check_message_content(message.content)
+            if url_result and url_result.is_malicious:
+                print(f"[検知] 危険なURLを検出: 送信者={message.author} ({message.author.id}), URL={url_result.url}, 脅威={url_result.threat_type}, 検知元={url_result.source}")
+
+                guild_id = message.guild.id if message.guild else None
+                guild_cfg = get_guild_config(guild_id) if guild_id else {}
+                lang = get_guild_lang(guild_id, message.guild)
+
+                action = guild_cfg.get("action", ACTION_DELETE)
+                timeout_minutes = guild_cfg.get("timeout_minutes", DEFAULT_TIMEOUT_MINUTES)
+
+                # メッセージ削除は常に実行
+                await message.delete()
+
+                # 送信ユーザーに注意喚起DMを送信（可能な場合）
+                try:
+                    dm_embed = create_hijack_warning_embed(lang, is_url=True)
+                    await message.author.send(embed=dm_embed)
+                    print(f"[DM通知] {message.author} に注意喚起DM (Embed) を送信しました")
+                except Exception as dm_err:
+                    print(f"[DM通知スキップ] {message.author} へのDM送信に失敗しました: {dm_err}")
+
+                member = message.guild.get_member(message.author.id) if message.guild else None
+                warn_parts = [
+                    t("detection.warn_url_prefix", lang, mention=message.author.mention, threat_type=url_result.threat_type)
+                ]
+
+                if action == ACTION_TIMEOUT and member:
+                    until = discord.utils.utcnow() + datetime.timedelta(minutes=timeout_minutes)
+                    await member.timeout(until, reason=f"Malicious URL detected: {url_result.url}")
+                    warn_parts.append(t("detection.action_timeout", lang, minutes=timeout_minutes))
+                    print(f"[措置] {message.author} を {timeout_minutes}分タイムアウト")
+                elif action == ACTION_KICK and member:
+                    await member.kick(reason=f"Malicious URL detected: {url_result.url}")
+                    warn_parts.append(t("detection.action_kick", lang))
+                    print(f"[措置] {message.author} をキック")
+                elif action == ACTION_BAN and message.guild:
+                    await message.guild.ban(message.author, reason=f"Malicious URL detected: {url_result.url}", delete_message_days=1)
+                    warn_parts.append(t("detection.action_ban", lang))
+                    print(f"[措置] {message.author} をBAN")
+                else:
+                    warn_parts.append(t("detection.action_delete", lang))
+
+                await message.channel.send(" ".join(warn_parts), delete_after=10.0)
+
+                # ログチャンネルへ通知
+                log_channel_id = guild_cfg.get("log_channel_id")
+                if log_channel_id:
+                    log_channel = bot.get_channel(int(log_channel_id))
+                    if log_channel:
+                        action_key_map = {
+                            ACTION_DELETE:  "actions.delete",
+                            ACTION_TIMEOUT: "actions.timeout",
+                            ACTION_KICK:    "actions.kick",
+                            ACTION_BAN:     "actions.ban",
+                        }
+                        action_label = t(action_key_map.get(action, "actions.delete"), lang, minutes=timeout_minutes)
+                        embed = discord.Embed(
+                            title=t("log.url_title", lang),
+                            color=discord.Color.red()
+                        )
+                        embed.add_field(name=t("log.sender", lang), value=f"{message.author.mention} (`{message.author.id}`)", inline=False)
+                        embed.add_field(name=t("log.channel", lang), value=message.channel.mention, inline=True)
+                        embed.add_field(name=t("log.threat_type", lang), value=url_result.threat_type, inline=True)
+                        embed.add_field(name=t("log.source", lang), value=url_result.source, inline=True)
+                        embed.add_field(name=t("log.url", lang), value=f"`{url_result.url[:100]}`", inline=False)
+                        embed.add_field(name=t("log.action", lang), value=action_label, inline=True)
+                        embed.set_footer(text=f"{t('log.message_id', lang)}: {message.id}")
+                        await log_channel.send(embed=embed)
+
+                return
+        except Exception as url_err:
+            print(f"メッセージ監視中のURL判定エラー: {url_err}")
+
     for attachment in message.attachments:
-        if attachment.content_type and attachment.content_type.startswith("image/"):
-            try:
-                image_bytes = await attachment.read()
-                is_scam, confidence = detector.predict(image_bytes)
+        try:
+            file_bytes = await attachment.read()
+
+            # 1. MetaDefender Cloud によるファイルのマルウェア検査
+            if file_detector.api_key:
+                try:
+                    file_result = await file_detector.check_file(file_bytes, attachment.filename)
+                    if file_result and file_result.is_malicious:
+                        print(f"[検知] マルウェアファイルを検出: 送信者={message.author} ({message.author.id}), ファイル={file_result.filename}, 脅威={file_result.threat_name}, 検知数={file_result.engines_detected}/{file_result.total_engines}")
+
+                        guild_id = message.guild.id if message.guild else None
+                        guild_cfg = get_guild_config(guild_id) if guild_id else {}
+                        lang = get_guild_lang(guild_id, message.guild)
+
+                        action = guild_cfg.get("action", ACTION_DELETE)
+                        timeout_minutes = guild_cfg.get("timeout_minutes", DEFAULT_TIMEOUT_MINUTES)
+
+                        # メッセージ削除は常に実行
+                        await message.delete()
+
+                        # 送信ユーザーに注意喚起DMを送信（可能な場合）
+                        try:
+                            dm_embed = create_hijack_warning_embed(lang, notice_type="file")
+                            await message.author.send(embed=dm_embed)
+                            print(f"[DM通知] {message.author} に注意喚起DM (Embed) を送信しました")
+                        except Exception as dm_err:
+                            print(f"[DM通知スキップ] {message.author} へのDM送信に失敗しました: {dm_err}")
+
+                        member = message.guild.get_member(message.author.id) if message.guild else None
+                        warn_parts = [
+                            t("detection.warn_file_prefix", lang, mention=message.author.mention, threat_name=file_result.threat_name)
+                        ]
+
+                        if action == ACTION_TIMEOUT and member:
+                            until = discord.utils.utcnow() + datetime.timedelta(minutes=timeout_minutes)
+                            await member.timeout(until, reason=f"Malware file detected: {file_result.filename}")
+                            warn_parts.append(t("detection.action_timeout", lang, minutes=timeout_minutes))
+                            print(f"[措置] {message.author} を {timeout_minutes}分タイムアウト")
+                        elif action == ACTION_KICK and member:
+                            await member.kick(reason=f"Malware file detected: {file_result.filename}")
+                            warn_parts.append(t("detection.action_kick", lang))
+                            print(f"[措置] {message.author} をキック")
+                        elif action == ACTION_BAN and message.guild:
+                            await message.guild.ban(message.author, reason=f"Malware file detected: {file_result.filename}", delete_message_days=1)
+                            warn_parts.append(t("detection.action_ban", lang))
+                            print(f"[措置] {message.author} をBAN")
+                        else:
+                            warn_parts.append(t("detection.action_delete", lang))
+
+                        await message.channel.send(" ".join(warn_parts), delete_after=10.0)
+
+                        # ログチャンネルへ通知
+                        log_channel_id = guild_cfg.get("log_channel_id")
+                        if log_channel_id:
+                            log_channel = bot.get_channel(int(log_channel_id))
+                            if log_channel:
+                                action_key_map = {
+                                    ACTION_DELETE:  "actions.delete",
+                                    ACTION_TIMEOUT: "actions.timeout",
+                                    ACTION_KICK:    "actions.kick",
+                                    ACTION_BAN:     "actions.ban",
+                                }
+                                action_label = t(action_key_map.get(action, "actions.delete"), lang, minutes=timeout_minutes)
+                                embed = discord.Embed(
+                                    title=t("log.file_title", lang),
+                                    color=discord.Color.red()
+                                )
+                                embed.add_field(name=t("log.sender", lang), value=f"{message.author.mention} (`{message.author.id}`)", inline=False)
+                                embed.add_field(name=t("log.channel", lang), value=message.channel.mention, inline=True)
+                                embed.add_field(name=t("log.filename", lang), value=f"`{file_result.filename}`", inline=True)
+                                embed.add_field(name=t("log.threat_name", lang), value=file_result.threat_name, inline=True)
+                                if file_result.total_engines > 0:
+                                    embed.add_field(name=t("log.detection_rate", lang), value=f"{file_result.engines_detected}/{file_result.total_engines}", inline=True)
+                                embed.add_field(name=t("log.action", lang), value=action_label, inline=True)
+                                embed.set_footer(text=f"{t('log.message_id', lang)}: {message.id}")
+                                await log_channel.send(embed=embed)
+
+                        break
+                except Exception as file_err:
+                    print(f"ファイルマルウェア検査エラー: {file_err}")
+
+            # 2. 画像ファイルの場合は既存の詐欺画像検知（ScamDetector）
+            if attachment.content_type and attachment.content_type.startswith("image/"):
+                is_scam, confidence = detector.predict(file_bytes)
 
                 if is_scam:
                     print(f"[検知] 詐欺画像を検出: 送信者={message.author} ({message.author.id}), 確信度={confidence:.4f}")
@@ -210,6 +420,15 @@ async def on_message(message):
 
                     # メッセージ削除は常に実行
                     await message.delete()
+
+                    # 送信ユーザーに注意喚起DMを送信（可能な場合）
+                    try:
+                        dm_embed = create_hijack_warning_embed(lang, notice_type="image")
+                        await message.author.send(embed=dm_embed)
+                        print(f"[DM通知] {message.author} に注意喚起DM (Embed) を送信しました")
+                    except Exception as dm_err:
+                        print(f"[DM通知スキップ] {message.author} へのDM送信に失敗しました: {dm_err}")
+
                     member = message.guild.get_member(message.author.id) if message.guild else None
                     warn_parts = [
                         t("detection.warn_prefix", lang, mention=message.author.mention, confidence=f"{confidence*100:.1f}")
@@ -268,7 +487,7 @@ async def on_message(message):
                             fpath = os.path.join(pending_folder, fname)
 
                             with open(fpath, "wb") as img_f:
-                                img_f.write(image_bytes)
+                                img_f.write(file_bytes)
 
                             review_channel = bot.get_channel(int(REVIEW_CHANNEL_ID))
                             if review_channel is None:
@@ -297,8 +516,8 @@ async def on_message(message):
                             print(f"レビュー依頼の送信中にエラー: {review_err}")
 
                     break
-            except Exception as e:
-                print(f"メッセージ監視中の画像判定エラー: {e}")
+        except Exception as e:
+            print(f"メッセージ監視中のファイル・画像判定エラー: {e}")
 
     await bot.process_commands(message)
 
@@ -510,6 +729,13 @@ class AdminGroup(app_commands.Group):
         embed.add_field(name=t("admin.model", lang), value="`scam_detector.pth`", inline=False)
         embed.add_field(name=t("admin.retrain_status", lang), value=retrain_status, inline=True)
         embed.add_field(name=t("admin.pending_reviews", lang), value=f"{pending_count}", inline=True)
+
+        gsb_label = "Enabled" if GOOGLE_SAFE_BROWSING_API_KEY else "Disabled"
+        urlscan_label = "Enabled" if URLSCAN_API_KEY else "Disabled"
+        md_label = "Enabled" if METADEFENDER_API_KEY else "Disabled"
+        embed.add_field(name="Safe Browsing", value=f"`{gsb_label}`", inline=True)
+        embed.add_field(name="urlscan.io", value=f"`{urlscan_label}`", inline=True)
+        embed.add_field(name="MetaDefender", value=f"`{md_label}`", inline=True)
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
     @app_commands.command(name="reload-model", description="Reload model weights (Owner only)")

@@ -96,7 +96,13 @@ export const translations = {
       "badge": "AIニューラルネットワーク搭載 Discordボット",
       "title": "Discordサーバーを詐欺画像から{highlight}に守る",
       "titleHighlight": "強力",
-      "subtitle": "添付画像をリアルタイムに解析し、巧妙なプレゼント詐欺や偽装出金画像を95%以上の精度で検知。サーバー設定に応じた自動処置でコミュニティの安全を守ります。",
+      "rotatingWords": [
+        "詐欺画像",
+        "危険なURL",
+        "ウイルス",
+        "マルウェア"
+      ],
+      "subtitle": "AIによる詐欺画像判定に加え、危険なフィッシングURLの検証や実行可能ファイル（exe/scr/zip等）のウイルス検査、乗っ取り被害ユーザーへの自動復旧DMまで一括対応。多層防御でコミュニティの安全を守ります。",
       "addBot": "サーバーにボットを追加",
       "viewDocs": "機能詳細を見る",
       "tryDemo": "ブラウザで判定を試す",
@@ -111,6 +117,12 @@ export const translations = {
         "languages": "12+言語",
         "languagesSuffix": "+ 言語",
         "languagesLabel": "グローバル多言語対応"
+      },
+      "threatBadges": {
+        "images": "詐欺画像検知 (AI)",
+        "urls": "危険URLスキャン (Safe Browsing & urlscan)",
+        "files": "ウイルス検査 (MetaDefender)",
+        "dm": "乗っ取り復旧支援DM"
       }
     },
     "features": {
@@ -150,6 +162,18 @@ export const translations = {
         {
           "title": "承認レビュー＆継続的再学習",
           "description": "検知画像を管理者が確認・承認できるレビューフローを備え、新たな詐欺パターンにも迅速にモデルを再学習・適応させることが可能です。"
+        },
+        {
+          "title": "危険URL・フィッシングサイト検知",
+          "description": "チャット内のURLをGoogle Safe Browsingやurlscan.ioと照合し、悪質なフィッシングリンクや偽サイトを瞬時に検出・遮断します。"
+        },
+        {
+          "title": "実行ファイルのウイルス検査",
+          "description": "exe, scr, zip等の実行可能ファイルが添付された際、MetaDefender Cloudの複数セキュリティエンジンでマルウェアを迅速に検査します。"
+        },
+        {
+          "title": "乗っ取り被害者への自動復旧DM",
+          "description": "不正投稿を検知した際、送信者自身が乗っ取り被害に遭っている可能性を考慮し、パスワード再設定や連携アプリ解除の手順を多言語DMで案内します。"
         }
       ]
     },
@@ -277,7 +301,7 @@ export const translations = {
       "privacy": "プライバシーポリシー",
       "description": "AIニューラルネットワーク搭載 Discord詐欺検知ボット。安全で信頼できるコミュニティ環境を守ります。",
       "rights": "All rights reserved.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE DEMO",
@@ -363,7 +387,13 @@ export const translations = {
       "badge": "AI Neural Network Powered Discord Bot",
       "title": "Protect Your Discord Server {highlight} Against Scam Images",
       "titleHighlight": "Powerfully",
-      "subtitle": "Analyzes image attachments in real-time with over 95% accuracy using deep learning. Automatically deletes, timeouts, kicks, or bans malicious users based on your server rules.",
+      "rotatingWords": [
+        "Scam Images",
+        "Dangerous URLs",
+        "Viruses",
+        "Malware"
+      ],
+      "subtitle": "Comprehensive multi-layered protection: real-time AI scam image detection, malicious URL scanning, executable malware inspection, and automated account recovery alerts to keep your Discord server safe.",
       "addBot": "Add Bot to Discord",
       "viewDocs": "View Features",
       "tryDemo": "Try Browser Demo",
@@ -378,6 +408,12 @@ export const translations = {
         "languages": "12+ Locales",
         "languagesSuffix": "+ Locales",
         "languagesLabel": "Global Multilingual Support"
+      },
+      "threatBadges": {
+        "images": "Scam Images (AI)",
+        "urls": "Malicious URLs (Safe Browsing & urlscan)",
+        "files": "Malware & Virus Scan (MetaDefender)",
+        "dm": "Account Recovery DMs"
       }
     },
     "features": {
@@ -417,6 +453,18 @@ export const translations = {
         {
           "title": "Human Review & Continuous Learning",
           "description": "Integrated review queue allowing admins to approve or reject flagged samples for rapid continuous model retraining."
+        },
+        {
+          "title": "Malicious URL & Phishing Detection",
+          "description": "Verifies links against Google Safe Browsing and urlscan.io, blocking harmful phishing sites and fraudulent domains instantly."
+        },
+        {
+          "title": "Executable Malware & Virus Inspection",
+          "description": "Leverages MetaDefender Cloud to scan binaries, scripts, and archives (exe, zip, etc.) across multiple antivirus engines."
+        },
+        {
+          "title": "Automated Account Recovery DMs",
+          "description": "Proactively sends compromised users a private warning DM with localized, step-by-step instructions to reset passwords and revoke malicious apps."
         }
       ]
     },
@@ -544,7 +592,7 @@ export const translations = {
       "privacy": "Privacy Policy",
       "description": "AI Neural Network Powered Discord Scam Detector Bot. Safeguarding communities worldwide.",
       "rights": "All rights reserved.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE DEMO",
@@ -626,9 +674,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "imágenes de estafa",
+        "URLs peligrosas",
+        "virus",
+        "malware"
+      ],
       "badge": "Bot de Discord con Red Neuronal AI",
       "title": "Protege tu servidor de Discord contra imágenes de estafa",
-      "subtitle": "Analiza archivos adjuntos en tiempo real con más del 95% de precisión. Elimina, silencia, expulsa o banea según la configuración de tu servidor.",
+      "subtitle": "Protección integral multicapa: detección de imágenes de estafa con IA, escaneo de URLs maliciosas, inspección de malware en ejecutables y alertas automáticas de recuperación de cuenta.",
       "addBot": "Añadir a Discord",
       "viewDocs": "Ver Funciones",
       "stats": {
@@ -640,6 +694,12 @@ export const translations = {
         "actionsLabel": "Eliminar / Timeout / Expulsar / Banear",
         "languages": "12+ Idiomas",
         "languagesLabel": "Soporte Multilingüe"
+      },
+      "threatBadges": {
+        "images": "Imágenes de estafa (IA)",
+        "urls": "URLs maliciosas (Safe Browsing & urlscan)",
+        "files": "Escaneo de virus (MetaDefender)",
+        "dm": "DMs de recuperación"
       }
     },
     "features": {
@@ -670,6 +730,18 @@ export const translations = {
         {
           "title": "Revisión y reentrenamiento continuo",
           "description": "Los administradores pueden revisar imágenes reportadas para mejorar y reentrenar el modelo de IA."
+        },
+        {
+          "title": "Detección de URLs maliciosas y phishing",
+          "description": "Verifica los enlaces con Google Safe Browsing y urlscan.io, bloqueando sitios fraudulentos al instante."
+        },
+        {
+          "title": "Inspección de malware en archivos ejecutables",
+          "description": "Analiza archivos binarios y comprimidos (exe, zip, etc.) con múltiples motores antivirus mediante MetaDefender Cloud."
+        },
+        {
+          "title": "DMs automáticos para cuentas comprometidas",
+          "description": "Envía un mensaje privado al usuario comprometido con pasos para restablecer su contraseña y desvincular apps sospechosas."
         }
       ]
     },
@@ -795,7 +867,7 @@ export const translations = {
     "footer": {
       "description": "Bot de Discord con Red Neuronal para detección de estafas. Protegiendo comunidades globales.",
       "rights": "Todos los derechos reservados.",
-      "architecture": "Desarrollado con PyTorch y MobileNetV3"
+      "madein": "Made in Japan"
     },
     "faq": {
       "tag": "FAQ",
@@ -844,9 +916,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "imagens fraudulentas",
+        "links perigosos",
+        "vírus",
+        "malware"
+      ],
       "badge": "Bot para Discord com Rede Neural IA",
       "title": "Proteja seu servidor Discord contra imagens de golpe",
-      "subtitle": "Analisa anexos em tempo real com mais de 95% de precisão usando deep learning. Exclui, aplica timeout, expulsa ou bane conforme as regras do seu servidor.",
+      "subtitle": "Proteção abrangente em múltiplas camadas: detecção de imagens fraudulentas com IA, verificação de URLs maliciosas, inspeção de malware e alertas automáticos de recuperação de conta.",
       "addBot": "Adicionar ao Discord",
       "viewDocs": "Ver Recursos",
       "tryDemo": "Testar no Navegador",
@@ -859,6 +937,12 @@ export const translations = {
         "actionsLabel": "Excluir / Timeout / Kick / Ban",
         "languages": "12+ Idiomas",
         "languagesLabel": "Suporte Multilíngue"
+      },
+      "threatBadges": {
+        "images": "Imagens de golpe (IA)",
+        "urls": "URLs maliciosas (Safe Browsing & urlscan)",
+        "files": "Varredura de malware (MetaDefender)",
+        "dm": "DMs de recuperação"
       }
     },
     "features": {
@@ -889,6 +973,18 @@ export const translations = {
         {
           "title": "Revisão e Aprendizado Contínuo",
           "description": "Painel de aprovação para moderadores incluírem novos padrões em re-treinamentos do modelo."
+        },
+        {
+          "title": "Detecção de URLs maliciosas e phishing",
+          "description": "Verifica links com Google Safe Browsing e urlscan.io, bloqueando páginas de golpe instantaneamente."
+        },
+        {
+          "title": "Inspeção de malware em arquivos executáveis",
+          "description": "Escaneia anexos executáveis (exe, zip, etc.) com múltiplos motores antivírus via MetaDefender Cloud."
+        },
+        {
+          "title": "DMs automáticas de recuperação de conta",
+          "description": "Envia instruções passo a passo para redefinir senha e revogar aplicativos suspeitos quando uma conta for comprometida."
         }
       ]
     },
@@ -1014,7 +1110,7 @@ export const translations = {
     "footer": {
       "description": "Bot de Detecção de Golpes com Rede Neural IA para Discord. Protegendo comunidades globais.",
       "rights": "Todos os direitos reservados.",
-      "architecture": "Equipado com PyTorch e MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "DEMONSTRAÇÃO AO VIVO",
@@ -1097,9 +1193,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "images frauduleuses",
+        "liens dangereux",
+        "virus",
+        "malwares"
+      ],
       "badge": "Bot Discord propulsé par Réseau Neuronal IA",
       "title": "Protégez votre serveur Discord contre les arnaques en image",
-      "subtitle": "Analyse les pièces jointes en temps réel avec plus de 95% de précision. Supprime, exclut temporairement, expulse ou bannit selon vos paramètres.",
+      "subtitle": "Protection multicouche complète : détection d'images frauduleuses par IA, analyse des URL malveillantes, inspection des exécutables contre les logiciels malveillants et alertes de récupération de compte.",
       "addBot": "Ajouter à Discord",
       "viewDocs": "Voir Fonctionnalités",
       "tryDemo": "Tester dans le Navigateur",
@@ -1114,6 +1216,12 @@ export const translations = {
         "languages": "12+ Langues",
         "languagesSuffix": "+ Langues",
         "languagesLabel": "Support Multilingue"
+      },
+      "threatBadges": {
+        "images": "Images d'arnaque (IA)",
+        "urls": "URL malveillantes (Safe Browsing & urlscan)",
+        "files": "Analyse antivirus (MetaDefender)",
+        "dm": "Alerte de récupération DM"
       }
     },
     "features": {
@@ -1153,6 +1261,18 @@ export const translations = {
         {
           "title": "Revue et réentraînement continu",
           "description": "File d'attente de modération permettant d'améliorer continuellement le modèle IA."
+        },
+        {
+          "title": "Détection des URL malveillantes et du phishing",
+          "description": "Vérifie les liens en temps réel via Google Safe Browsing et urlscan.io pour bloquer immédiatement les sites frauduleux."
+        },
+        {
+          "title": "Inspection des logiciels malveillants et virus",
+          "description": "Analyse les fichiers exécutables et archives (exe, zip, etc.) avec plusieurs moteurs antivirus via MetaDefender Cloud."
+        },
+        {
+          "title": "Alertes automatiques en DM de compte piraté",
+          "description": "Envoie un message privé d'aide à l'utilisateur piraté avec les étapes guidées pour réinitialiser son mot de passe et révoquer les applications suspectes."
         }
       ]
     },
@@ -1280,7 +1400,7 @@ export const translations = {
       "privacy": "Politique de confidentialité",
       "description": "Bot Discord de détection d'arnaques par réseau neuronal. Protégez vos communautés.",
       "rights": "Tous droits réservés.",
-      "architecture": "Propulsé par PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "DÉMO EN DIRECT",
@@ -1363,9 +1483,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "Betrugsbildern",
+        "gefährlichen Links",
+        "Viren",
+        "Malware"
+      ],
       "badge": "KI-Neuronales Netzwerk Discord Bot",
       "title": "Schütze deinen Discord-Server vor Betrugsbildern",
-      "subtitle": "Analysiert Bildanhänge in Echtzeit mit über 95% Genauigkeit. Löscht Nachrichten, verhängt Timeouts, kickt oder bannt Scammer automatisch.",
+      "subtitle": "Umfassender mehrschichtiger Schutz: KI-Erkennung von Betrugsbildern, Überprüfung schädlicher URLs, Malware-Prüfung von ausführbaren Dateien und automatische Kontowiederherstellungs-DMs.",
       "addBot": "Zu Discord hinzufügen",
       "viewDocs": "Funktionen ansehen",
       "tryDemo": "Browser-Demo ausprobieren",
@@ -1380,6 +1506,12 @@ export const translations = {
         "languages": "12+ Sprachen",
         "languagesSuffix": "+ Sprachen",
         "languagesLabel": "Mehrsprachige Unterstützung"
+      },
+      "threatBadges": {
+        "images": "Betrugsbilder (KI)",
+        "urls": "Schädliche URLs (Safe Browsing & urlscan)",
+        "files": "Malware-Prüfung (MetaDefender)",
+        "dm": "Wiederherstellungs-DMs"
       }
     },
     "features": {
@@ -1419,6 +1551,18 @@ export const translations = {
         {
           "title": "Überprüfung & Kontinuierliches Lernen",
           "description": "Moderatoren können gemeldete Bilder prüfen, um das KI-Modell kontinuierlich zu verbessern."
+        },
+        {
+          "title": "Erkennung schädlicher URLs & Phishing",
+          "description": "Überprüft Links in Echtzeit mit Google Safe Browsing und urlscan.io, um betrügerische Domains sofort zu blockieren."
+        },
+        {
+          "title": "Malware- und Virenprüfung für ausführbare Dateien",
+          "description": "Prüft ausführbare Dateien und Archive (exe, zip usw.) mit mehreren Antiviren-Engines über MetaDefender Cloud."
+        },
+        {
+          "title": "Automatische Warn-DMs bei Kontokompromittierung",
+          "description": "Sendet kompromittierten Benutzern eine diskrete DM mit Schritt-für-Schritt-Anleitungen zum Zurücksetzen von Passwörtern und Entfernen verdächtiger Apps."
         }
       ]
     },
@@ -1546,7 +1690,7 @@ export const translations = {
       "privacy": "Datenschutzerklärung",
       "description": "KI-gestützter Discord Scam-Detector Bot. Zuverlässiger Schutz für deine Community.",
       "rights": "Alle Rechte vorbehalten.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE-DEMO",
@@ -1629,9 +1773,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "诈骗图片",
+        "危险网址",
+        "病毒",
+        "恶意软件"
+      ],
       "badge": "AI 神经网络驱动的 Discord 反诈机器人",
       "title": "为你的 Discord 社区构建坚实的诈骗图片防线",
-      "subtitle": "实时深度学习检测附件图片，针对虚假空投及假充值提现诈骗，识别率高达95%以上。支持根据服务器规则自动删除、禁言、踢出或封禁。",
+      "subtitle": "全方位多层防护：AI实时检测诈骗图片、恶意网址拦截、可执行文件恶意软件与病毒查杀，以及针对被盗号用户的自动恢复警报私信。",
       "addBot": "添加至 Discord",
       "viewDocs": "了解功能",
       "tryDemo": "体验浏览器端检测",
@@ -1644,6 +1794,12 @@ export const translations = {
         "actionsLabel": "删除 / 禁言 / 踢出 / 封禁",
         "languages": "12+ 种语言",
         "languagesLabel": "原生多语言支持"
+      },
+      "threatBadges": {
+        "images": "诈骗图片检测 (AI)",
+        "urls": "恶意网址扫描 (Safe Browsing & urlscan)",
+        "files": "病毒与恶意软件查杀 (MetaDefender)",
+        "dm": "被盗号恢复指引私信"
       }
     },
     "features": {
@@ -1674,6 +1830,18 @@ export const translations = {
         {
           "title": "人工审核与持续学习",
           "description": "提供管理员审核队列，随时将新变种图片样本纳入模型重训管线，持续提升拦截能力。"
+        },
+        {
+          "title": "恶意网址与钓鱼网站检测",
+          "description": "通过 Google Safe Browsing 与 urlscan.io 实时比对聊天链接，瞬间拦截钓鱼欺诈网址。"
+        },
+        {
+          "title": "可执行文件病毒与恶意软件查杀",
+          "description": "对接 MetaDefender Cloud 多引擎查杀技术，严格扫描 exe、zip 等可执行文件与压缩包。"
+        },
+        {
+          "title": "被盗号用户自动恢复提示私信",
+          "description": "检测到异常发布时，主动向可能被盗号的用户发送多语言私信，详细指导重置密码和解绑可疑应用。"
         }
       ]
     },
@@ -1799,7 +1967,7 @@ export const translations = {
     "footer": {
       "description": "AI 神经网络驱动的 Discord 诈骗图片防御机器人。守护您的社区安全。",
       "rights": "版权所有。",
-      "architecture": "技术架构：PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE DEMO",
@@ -1882,9 +2050,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "詐騙圖片",
+        "危險網址",
+        "病毒",
+        "惡意軟體"
+      ],
       "badge": "AI 神經網路驅動的 Discord 防詐機器人",
       "title": "為您的 Discord 社群建立強大的詐騙圖片防護",
-      "subtitle": "即時深度學習辨識附件圖片，針對假冒空投與假提現詐騙，準確率高達 95% 以上。支援自動刪除、禁言、踢出或封鎖。",
+      "subtitle": "全方位多層防護：AI即時偵測詐騙圖片、惡意網址攔截、可執行檔案惡意軟體與病毒查殺，以及針對被盜號用戶的自動復原警告私信。",
       "addBot": "新增至 Discord",
       "viewDocs": "檢視功能",
       "tryDemo": "體驗瀏覽器端檢測",
@@ -1897,6 +2071,12 @@ export const translations = {
         "actionsLabel": "刪除 / 禁言 / 踢出 / 封鎖",
         "languages": "12+ 種語言",
         "languagesLabel": "原生多語言支援"
+      },
+      "threatBadges": {
+        "images": "詐騙圖片偵測 (AI)",
+        "urls": "惡意網址掃描 (Safe Browsing & urlscan)",
+        "files": "病毒與惡意軟體查殺 (MetaDefender)",
+        "dm": "被盜號復原指引私信"
       }
     },
     "features": {
@@ -1927,6 +2107,18 @@ export const translations = {
         {
           "title": "人工審核與持續學習",
           "description": "提供管理員審核佇列，隨時將新型詐騙圖片納入模型重訓流程。"
+        },
+        {
+          "title": "惡意網址與釣魚網站偵測",
+          "description": "透過 Google Safe Browsing 與 urlscan.io 即時比對訊息連結，即時攔截釣魚欺詐網址。"
+        },
+        {
+          "title": "可執行檔案病毒與惡意軟體查殺",
+          "description": "串接 MetaDefender Cloud 多引擎查殺技術，嚴格掃描 exe、zip 等可執行檔案與壓縮包。"
+        },
+        {
+          "title": "被盜號用戶自動復原提示私信",
+          "description": "偵測到異常發布時，主動向可能被盜號的用戶發送多語言私信，詳細指引重設密碼與解除可疑應用授權。"
         }
       ]
     },
@@ -2052,7 +2244,7 @@ export const translations = {
     "footer": {
       "description": "AI 神經網路驅動之 Discord 防詐機器人。守護您的社群安全。",
       "rights": "版權所有。",
-      "architecture": "技術架構：PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE DEMO",
@@ -2135,9 +2327,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "스캠 이미지",
+        "위험한 URL",
+        "바이러스",
+        "악성코드"
+      ],
       "badge": "AI 신경망 기반 Discord 사기 탐지 봇",
       "title": "Discord 서버를 사기 이미지로부터 안전하게 보호하세요",
-      "subtitle": "첨부 이미지를 딥러닝으로 실시간 분석하여 사기성 이벤트를 95% 이상의 정확도로 탐지합니다. 서버 설정에 따라 자동 삭제, 타임아웃, 킥, 밴 처리를 지원합니다.",
+      "subtitle": "포괄적인 다계층 보안: AI 스캠 이미지 실시간 감지, 위험한 URL 검사, 실행 파일 악성코드 및 바이러스 검사, 계정 탈취 피해자를 위한 복구 안내 DM까지 완벽 지원합니다.",
       "addBot": "Discord에 추가하기",
       "viewDocs": "기능 살펴보기",
       "tryDemo": "브라우저에서 직접 테스트",
@@ -2152,6 +2350,12 @@ export const translations = {
         "languages": "12개 이상",
         "languagesSuffix": "개 이상 언어",
         "languagesLabel": "글로벌 다국어 지원"
+      },
+      "threatBadges": {
+        "images": "스캠 이미지 감지 (AI)",
+        "urls": "위험 URL 검사 (Safe Browsing & urlscan)",
+        "files": "바이러스 검사 (MetaDefender)",
+        "dm": "계정 복구 지원 DM"
       }
     },
     "features": {
@@ -2191,6 +2395,18 @@ export const translations = {
         {
           "title": "관리자 검토 및 지속적 재학습",
           "description": "새로운 형태의 사기 이미지를 관리자가 검토 승인하여 AI 모델을 지속적으로 업그레이드할 수 있습니다."
+        },
+        {
+          "title": "위험 URL 및 피싱 사이트 탐지",
+          "description": "Google Safe Browsing 및 urlscan.io와 연동하여 채팅 내 링크를 실시간으로 확인하고 위험 사이트를 즉시 차단합니다."
+        },
+        {
+          "title": "실행 파일 악성코드 및 바이러스 검사",
+          "description": "MetaDefender Cloud의 다중 안티바이러스 엔진을 활용하여 exe, zip 등의 첨부 파일을 철저히 검사합니다."
+        },
+        {
+          "title": "계정 탈취 피해자를 위한 자동 경고 DM",
+          "description": "악성 게시글 감지 시 계정 탈취 가능성을 고려해 사용자에게 비밀번호 재설정 및 연동 앱 해제 방법을 DM으로 안내합니다."
         }
       ]
     },
@@ -2318,7 +2534,7 @@ export const translations = {
       "privacy": "개인정보처리방침",
       "description": "AI 신경망 기반 Discord 사기 탐지 봇. 소중한 커뮤니티를 안전하게 지킵니다.",
       "rights": "All rights reserved.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "LIVE DEMO",
@@ -2401,9 +2617,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "धोखाधड़ी वाली छवियों",
+        "खतरनाक URL",
+        "वायरस",
+        "मैलवेयर"
+      ],
       "badge": "एआई न्यूरल नेटवर्क डिस्कॉर्ड बॉट",
       "title": "अपने डिस्कॉर्ड सर्वर को स्कैम इमेज से सुरक्षित रखें",
-      "subtitle": "डीप लर्निंग के साथ 95% से अधिक सटीकता से इमेज अटैचमेंट को स्कैन करें। सर्वर सेटिंग्स के अनुसार स्वचालित रूप से संदेश हटाएं, टाइमआउट दें, किक या बैन करें।",
+      "subtitle": "व्यापक बहु-स्तरीय सुरक्षा: एआई स्कैम छवि पहचान, दुर्भावनापूर्ण यूआरएल स्कैनिंग, निष्पादन योग्य मैलवेयर जांच और स्वचालित खाता पुनर्प्राप्ति अलर्ट।",
       "addBot": "डिस्कॉर्ड में जोड़ें",
       "viewDocs": "सुविधाएं देखें",
       "tryDemo": "ब्राउज़र डेमो आज़माएं",
@@ -2418,6 +2640,12 @@ export const translations = {
         "languages": "12+ भाषाएं",
         "languagesSuffix": "+ भाषाएं",
         "languagesLabel": "बहुभाषी समर्थन"
+      },
+      "threatBadges": {
+        "images": "स्कैम छवियां (AI)",
+        "urls": "खतरनाक URL (Safe Browsing & urlscan)",
+        "files": "मैलवेयर जांच (MetaDefender)",
+        "dm": "पुनर्प्राप्ति DM"
       }
     },
     "features": {
@@ -2457,6 +2685,18 @@ export const translations = {
         {
           "title": "समीक्षा और निरंतर सीखना",
           "description": "मॉडरेटर नए स्कैम पैटर्न को दोबारा प्रशिक्षित करने के लिए स्वीकृत कर सकते हैं।"
+        },
+        {
+          "title": "दुर्भावनापूर्ण URL और फ़िशिंग पहचान",
+          "description": "Google Safe Browsing और urlscan.io के माध्यम से लिंक की वास्तविक समय में पुष्टि करके फ़िशिंग साइटों को तुरंत ब्लॉक करता है।"
+        },
+        {
+          "title": "मैलवेयर और वायरस फ़ाइल जांच",
+          "description": "MetaDefender Cloud के माध्यम से निष्पादन योग्य फ़ाइलों (exe, zip आदि) को कई एंटीवायरस इंजनों से स्कैन करता है।"
+        },
+        {
+          "title": "हैक किए गए खातों के लिए स्वचालित DM अलर्ट",
+          "description": "पासवर्ड रीसेट करने और संदिग्ध ऐप्स को हटाने के लिए प्रभावित उपयोगकर्ताओं को चरण-दर-चरण सहायता DM भेजता है।"
         }
       ]
     },
@@ -2584,7 +2824,7 @@ export const translations = {
       "privacy": "गोपनीयता नीति",
       "description": "एआई न्यूरल नेटवर्क डिस्कॉर्ड स्कैम डिटेक्टर बॉट। आपके समुदाय की सुरक्षा।",
       "rights": "सर्वाधिकार सुरक्षित।",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "लाइव डेमो",
@@ -2667,9 +2907,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "প্রতারণামূলক ছবি",
+        "বিপজ্জনক URL",
+        "ভাইরাস",
+        "ম্যালওয়্যার"
+      ],
       "badge": "এআই নিউরাল নেটওয়ার্ক চালিত ডিসকর্ড বট",
       "title": "স্ক্যাম ইমেজ থেকে আপনার ডিসকর্ড সার্ভার সুরক্ষিত রাখুন",
-      "subtitle": "ডিপ লার্নিং ব্যবহার করে ৯৫% এর বেশি নির্ভুলতায় ইমেজ পরীক্ষা করে। সার্ভারের নিয়ম অনুযায়ী ডিলিট, টাইমআউট, কিক বা ব্যান করে।",
+      "subtitle": "ব্যাপক বহু-স্তরীয় সুরক্ষা: এআই স্ক্যাম ছবি সনাক্তকরণ, ক্ষতিকারক ইউআরএল স্ক্যানিং, ম্যালওয়্যার ফাইল পরিদর্শন এবং স্বয়ংক্রিয় অ্যাকাউন্ট পুনরুদ্ধার সতর্কতা।",
       "addBot": "ডিসকর্ড-এ যুক্ত করুন",
       "viewDocs": "ফিচার দেখুন",
       "tryDemo": "ব্রাউজারে পরীক্ষা করুন",
@@ -2684,6 +2930,12 @@ export const translations = {
         "languages": "১২+ ভাষা",
         "languagesSuffix": "+ ভাষা",
         "languagesLabel": "বহুভাষিক সমর্থন"
+      },
+      "threatBadges": {
+        "images": "স্ক্যাম ছবি (AI)",
+        "urls": "ক্ষতিকারক URL (Safe Browsing & urlscan)",
+        "files": "ম্যালওয়্যার স্ক্যান (MetaDefender)",
+        "dm": "অ্যাকাউন্ট পুনরুদ্ধার DM"
       }
     },
     "features": {
@@ -2723,6 +2975,18 @@ export const translations = {
         {
           "title": "পর্যালোচনা ও পুনঃপ্রশিক্ষণ",
           "description": "নতুন প্রতারণার ছবি পর্যালোচনা করে মডেলটিকে আরও শক্তিশালী করা যায়।"
+        },
+        {
+          "title": "ক্ষতিকারক ইউআরএল এবং ফিশিং সনাক্তকরণ",
+          "description": "Google Safe Browsing এবং urlscan.io-এর মাধ্যমে রিয়েল-টাইমে লিংক যাচাই করে ফিশিং সাইট দ্রুত ব্লক করে।"
+        },
+        {
+          "title": "ম্যালওয়্যার এবং ভাইরাস ফাইল পরিদর্শন",
+          "description": "MetaDefender Cloud ব্যবহার করে একাধিক অ্যান্টিভাইরাস ইঞ্জিনের মাধ্যমে এক্সিকিউটেবল ফাইল স্ক্যান করে।"
+        },
+        {
+          "title": "হ্যাক হওয়া অ্যাকাউন্টের জন্য স্বয়ংক্রিয় DM সতর্কতা",
+          "description": "পাসওয়ার্ড রিসেট এবং সন্দেহজনক অ্যাপ বাতিলের নির্দেশাবলী সহ আক্রান্ত ব্যবহারকারীকে ব্যক্তিগত DM পাঠায়।"
         }
       ]
     },
@@ -2850,7 +3114,7 @@ export const translations = {
       "privacy": "গোপনীয়তা নীতি",
       "description": "এআই নিউরাল নেটওয়ার্ক ডিসকর্ড স্ক্যাম ডিটেক্টর বট। আপনার কমিউনিটির রক্ষক।",
       "rights": "সর্বস্বত্ব সংরক্ষিত।",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "লাইভ ডেমো",
@@ -2933,9 +3197,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "الصور الاحتيالية",
+        "الروابط الخطيرة",
+        "الفيروسات",
+        "البرمجيات الخبيثة"
+      ],
       "badge": "بوت ديسكورد مدعوم بشبكة عصبية بالذكاء الاصطناعي",
       "title": "احمِ سيرفر ديسكورد الخاص بك من الصور الاحتيالية",
-      "subtitle": "يقوم بتحليل الصور المرفقة في الوقت الفعلي بدقة تتجاوز 95% عبر التعلم العميق. يحذف الرسائل ويطبق الحظر المؤقت، الطرد، أو الحظر النهائي تلقائياً.",
+      "subtitle": "حماية شاملة متعددة الطبقات: كشف الصور الاحتيالية بالذكاء الاصطناعي، وفحص الروابط الخبيثة، واختبار الملفات التنفيذية ضد الفيروسات، وتنبيهات استعادة الحساب المخترق تلقائياً.",
       "addBot": "إضافة البوت إلى ديسكورد",
       "viewDocs": "استعراض المميزات",
       "tryDemo": "جرب الفحص عبر المتصفح",
@@ -2950,6 +3220,12 @@ export const translations = {
         "languages": "12+ لغة",
         "languagesSuffix": "+ لغة",
         "languagesLabel": "دعم متعدد اللغات"
+      },
+      "threatBadges": {
+        "images": "صور احتيالية (AI)",
+        "urls": "روابط خبيثة (Safe Browsing & urlscan)",
+        "files": "فحص الفيروسات (MetaDefender)",
+        "dm": "رسائل استعادة الحساب"
       }
     },
     "features": {
@@ -2989,6 +3265,18 @@ export const translations = {
         {
           "title": "مراجعة بشرية وإعادة تدريب مستمر",
           "description": "إمكانية مراجعة الصور المشبوهة وتحديث النموذج لمواجهة أساليب الاحتيال الجديدة."
+        },
+        {
+          "title": "كشف الروابط الخبيثة والتصيد الاحتيالي",
+          "description": "يتحقق من الروابط فورياً عبر Google Safe Browsing و urlscan.io لحظر المواقع الاحتيالية على الفور."
+        },
+        {
+          "title": "فحص البرمجيات الخبيثة والفيروسات في الملفات التنفيذية",
+          "description": "يفحص الملفات التنفيذية والمضغوطة (exe, zip وغيرها) عبر محركات حماية متعددة بواسطة MetaDefender Cloud."
+        },
+        {
+          "title": "رسائل تنبيه خاصة لاستعادة الحسابات المخترقة",
+          "description": "يرسل رسالة مباشرة للمستخدمين المخترقين تتضمن إرشادات واضحة لإعادة تعيين كلمة المرور وإلغاء التطبيقات المشبوهة."
         }
       ]
     },
@@ -3116,7 +3404,7 @@ export const translations = {
       "privacy": "سياسة الخصوصية",
       "description": "بوت ديسكورد لكشف الاحتيال مدعوم بشبكة عصبية بالذكاء الاصطناعي. أمان تام لمجتمعك.",
       "rights": "جميع الحقوق محفوظة.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "عرض حي",
@@ -3199,9 +3487,15 @@ export const translations = {
       "faq": "FAQ"
     },
     "hero": {
+      "rotatingWords": [
+        "мошеннических изображений",
+        "опасных ссылок",
+        "вирусов",
+        "вредоносного ПО"
+      ],
       "badge": "Discord-бот на базе нейросети",
       "title": "Защитите ваш Discord-сервер от скам-изображений",
-      "subtitle": "Анализирует вложения в реальном времени с точностью более 95% с помощью глубокого обучения. Автоматически удаляет сообщения, выдает тайм-аут, кикает или банит мошенников.",
+      "subtitle": "Комплексная многоуровневая защита: ИИ-распознавание скам-изображений, проверка опасных URL, сканирование исполняемых файлов на вирусы и автоматические ЛС для восстановления аккаунтов.",
       "addBot": "Добавить в Discord",
       "viewDocs": "Смотреть функции",
       "tryDemo": "Попробовать в браузере",
@@ -3216,6 +3510,12 @@ export const translations = {
         "languages": "12+ языков",
         "languagesSuffix": "+ языков",
         "languagesLabel": "Мультиязычность"
+      },
+      "threatBadges": {
+        "images": "Скам-изображения (ИИ)",
+        "urls": "Опасные ссылки (Safe Browsing & urlscan)",
+        "files": "Проверка на вирусы (MetaDefender)",
+        "dm": "ЛС для восстановления"
       }
     },
     "features": {
@@ -3255,6 +3555,18 @@ export const translations = {
         {
           "title": "Модерация и дообучение",
           "description": "Очередь проверки для администраторов позволяет быстро дообучать модель на новых шаблонах."
+        },
+        {
+          "title": "Обнаружение опасных URL и фишинга",
+          "description": "Проверяет ссылки в реальном времени через Google Safe Browsing и urlscan.io, мгновенно блокируя фишинговые сайты."
+        },
+        {
+          "title": "Проверка исполняемых файлов на вирусы и вредоносное ПО",
+          "description": "Проверяет исполняемые файлы и архивы (exe, zip и др.) на множестве антивирусных движков через MetaDefender Cloud."
+        },
+        {
+          "title": "Автоматические ЛС при взломе аккаунта",
+          "description": "Отправляет скомпрометированным пользователям пошаговую инструкцию по сбросу пароля и отзыву подозрительных приложений."
         }
       ]
     },
@@ -3382,7 +3694,7 @@ export const translations = {
       "privacy": "Политика конфиденциальности",
       "description": "Discord-бот для детекции скама на базе нейросети. Безопасность вашего сообщества.",
       "rights": "Все права защищены.",
-      "architecture": "Powered by PyTorch & MobileNetV3"
+      "madein": "Made in Japan"
     },
     "demo": {
       "tag": "ДЕМО ОНЛАЙН",

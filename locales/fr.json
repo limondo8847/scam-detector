@@ -11,7 +11,9 @@
     "action_delete": "Message supprimé automatiquement.",
     "action_timeout": "Exclu temporairement pour {minutes} minutes.",
     "action_kick": "Expulsé du serveur.",
-    "action_ban": "Banni du serveur."
+    "action_ban": "Banni du serveur.",
+    "warn_url_prefix": "{mention} URL dangereuse détectée ({threat_type}).",
+    "warn_file_prefix": "{mention} Fichier suspecté de contenir un malware détecté ({threat_name})."
   },
   "log": {
     "title": "Image frauduleuse détectée",
@@ -19,7 +21,15 @@
     "channel": "Salon",
     "confidence": "Confiance",
     "action": "Action prise",
-    "message_id": "ID du message"
+    "message_id": "ID du message",
+    "url_title": "URL dangereuse détectée",
+    "url": "URL",
+    "threat_type": "Type de menace",
+    "source": "Source de détection",
+    "file_title": "Fichier malveillant détecté",
+    "filename": "Nom du fichier",
+    "threat_name": "Nom de la menace",
+    "detection_rate": "Taux de détection"
   },
   "review": {
     "auto_title": "🤖 Détection auto — Demande de révision de matériel d'entraînement",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID n'est pas configuré. Veuillez vérifier le fichier .env.",
     "success": "{count} image(s) enregistrée(s) temporairement et demande de révision envoyée.",
     "error": "Une erreur est survenue lors du signalement: {error}"
+  },
+  "hijack_warning": {
+    "title": "Votre compte a peut-être été piraté",
+    "description": "Une image identifiée comme frauduleuse a été envoyée depuis votre compte.\n(S'il s'agit d'un faux positif, veuillez ignorer ce message.)\n\nNous vous recommandons de suivre ces étapes :",
+    "mobile_title": "【Sur mobile】",
+    "mobile_steps": "Allez sur votre nom en bas à gauche → Paramètres (engrenage) → Compte → Mot de passe pour réinitialiser.\nRevenez ensuite en arrière et révoquez les applications suspectes dans 'Applications autorisées'.",
+    "pc_title": "【Sur PC / Navigateur】",
+    "pc_steps": "Cliquez sur l'engrenage en bas à gauche → Compte → 'Modifier' à côté du mot de passe.\nEnsuite, dans le menu de gauche, allez dans 'Applications autorisées' et supprimez les applications suspectes.",
+    "footer": "L'emplacement et le nom des éléments peuvent varier légèrement selon la version.",
+    "description_url": "Un lien identifié comme dangereux (phishing ou arnaque) a été envoyé depuis votre compte.\n(S'il s'agit d'un faux positif, veuillez ignorer ce message.)\n\nNous vous recommandons de suivre ces étapes :",
+    "description_file": "Un fichier identifié comme malveillant a été envoyé depuis votre compte.\n(S'il s'agit d'un faux positif, veuillez ignorer ce message.)\n\nNous vous recommandons de suivre ces étapes :"
   }
 }

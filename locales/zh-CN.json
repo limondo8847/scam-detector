@@ -11,7 +11,9 @@
     "action_delete": "已自动删除该消息。",
     "action_timeout": "已被禁言 {minutes} 分钟。",
     "action_kick": "已被踢出服务器。",
-    "action_ban": "已被封禁。"
+    "action_ban": "已被封禁。",
+    "warn_url_prefix": "{mention} 检测到危险网址 ({threat_type})。",
+    "warn_file_prefix": "{mention} 检测到疑似恶意文件 ({threat_name})。"
   },
   "log": {
     "title": "检测到诈骗图片",
@@ -19,7 +21,15 @@
     "channel": "频道",
     "confidence": "置信度",
     "action": "处置措施",
-    "message_id": "消息 ID"
+    "message_id": "消息 ID",
+    "url_title": "检测到危险网址",
+    "url": "网址",
+    "threat_type": "威胁类型",
+    "source": "检测来源",
+    "file_title": "检测到恶意文件",
+    "filename": "文件名",
+    "threat_name": "威胁名称",
+    "detection_rate": "检出引擎数"
   },
   "review": {
     "auto_title": "🤖 自动检测 — 训练素材审核请求",
@@ -75,5 +85,16 @@
     "no_review_channel": "未配置 REVIEW_CHANNEL_ID，请检查 .env 文件。",
     "success": "已临时保存 {count} 张图片，并向审核频道发送了审核请求。",
     "error": "举报诈骗处理过程中发生错误: {error}"
+  },
+  "hijack_warning": {
+    "title": "您的账号可能已被盗用",
+    "description": "系统检测到您的账号发送了被判定为诈骗的图片。\n(如果是误报，请忽略此消息。)\n\n建议您尽快执行以下操作：",
+    "mobile_title": "【移动端】",
+    "mobile_steps": "点击左下方个人名称 → 设置(齿轮图标) → 账号 → 密码 来重置密码。\n然后返回上一级，在“已授权的应用”中解除可疑应用的授权。",
+    "pc_title": "【电脑端 / 网页端】",
+    "pc_steps": "点击左下方齿轮图标 → 账号 → 密码右侧的“修改”来重置密码。\n然后在左侧菜单进入“已授权的应用”，向下滚动并解除可疑应用的授权。",
+    "footer": "选项的位置和名称可能会因版本不同而略有差异",
+    "description_url": "系统检测到您的账号发送了被判定为危险的链接（钓鱼或诈骗网址）。\n(如果是误报，请忽略此消息。)\n\n建议您尽快执行以下操作：",
+    "description_file": "系统检测到您的账号发送了被判定为恶意软件的文件。\n(如果是误报，请忽略此消息。)\n\n建议您尽快执行以下操作："
   }
 }

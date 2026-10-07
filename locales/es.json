@@ -11,7 +11,9 @@
     "action_delete": "El mensaje fue eliminado automáticamente.",
     "action_timeout": "Se aplicó aislamiento temporal por {minutes} minutos.",
     "action_kick": "Ha sido expulsado del servidor.",
-    "action_ban": "Ha sido bloqueado del servidor."
+    "action_ban": "Ha sido bloqueado del servidor.",
+    "warn_url_prefix": "{mention} Se ha detectado una URL peligrosa ({threat_type}).",
+    "warn_file_prefix": "{mention} Se ha detectado un archivo sospechoso de malware ({threat_name})."
   },
   "log": {
     "title": "Imagen de estafa detectada",
@@ -19,7 +21,15 @@
     "channel": "Canal",
     "confidence": "Confianza",
     "action": "Medida tomada",
-    "message_id": "ID del mensaje"
+    "message_id": "ID del mensaje",
+    "url_title": "URL peligrosa detectada",
+    "url": "URL",
+    "threat_type": "Tipo de amenaza",
+    "source": "Fuente de detección",
+    "file_title": "Archivo con malware detectado",
+    "filename": "Nombre del archivo",
+    "threat_name": "Nombre de la amenaza",
+    "detection_rate": "Tasa de detección"
   },
   "review": {
     "auto_title": "🤖 Detección automática — Solicitud de revisión de material de entrenamiento",
@@ -75,5 +85,16 @@
     "no_review_channel": "REVIEW_CHANNEL_ID no está configurado. Por favor verifique .env.",
     "success": "Se guardaron temporalmente {count} imagen(es) y se envió la solicitud de revisión.",
     "error": "Ocurrió un error al reportar la estafa: {error}"
+  },
+  "hijack_warning": {
+    "title": "Es posible que tu cuenta haya sido comprometida",
+    "description": "Se ha detectado el envío de una imagen identificada como estafa desde tu cuenta.\n(Si se trata de un falso positivo, ignora este mensaje).\n\nTe recomendamos seguir los siguientes pasos:",
+    "mobile_title": "【En móvil】",
+    "mobile_steps": "Ve a tu nombre abajo a la izquierda → Ajustes (engranaje) → Cuenta → Contraseña para restablecerla.\nLuego, vuelve atrás y desvincula las apps sospechosas en 'Aplicaciones autorizadas'.",
+    "pc_title": "【En PC / Navegador】",
+    "pc_steps": "Haz clic en el engranaje abajo a la izquierda → Cuenta → 'Editar' junto a Contraseña para restablecerla.\nLuego, en el menú izquierdo ve a 'Aplicaciones autorizadas' y desvincula las sospechosas.",
+    "footer": "La ubicación y el nombre de las opciones pueden variar ligeramente según la versión.",
+    "description_url": "Se ha detectado el envío de un enlace peligroso (estafa o phishing) desde tu cuenta.\n(Si se trata de un falso positivo, ignora este mensaje).\n\nTe recomendamos seguir los siguientes pasos:",
+    "description_file": "Se ha detectado el envío de un archivo identificado como malware desde tu cuenta.\n(Si se trata de un falso positivo, ignora este mensaje).\n\nTe recomendamos seguir los siguientes pasos:"
   }
 }
